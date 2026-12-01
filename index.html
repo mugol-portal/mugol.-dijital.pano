@@ -551,7 +551,7 @@ body[data-theme=light] .tick-lbl,body[data-theme=light] .duty-ticker-lbl{color:#
 
   <div class="setup-data-bar">
     <span>📁 Veri Dosyası (Yedekleme & Geri Yükleme)</span>
-    <button class="btn-data export" onclick="exportDataJs()">⬇ İndir</button>
+    <button class="btn-data export" onclick="exportDataJs()">💾 Kaydet & İndir</button>
     <button class="btn-data import" onclick="document.getElementById('setupImportInput').click()">⬆ Yükle</button>
     <input type="file" id="setupImportInput" accept=".js" style="display:none" onchange="setupImportDataJs(this)">
   </div>
@@ -1731,9 +1731,9 @@ function showToast(msg, type = 'ok') {
 
 function exportDataJs() {
   // Kurulum ekranı açıksa, kaydedilmemiş değişiklikler (çizelge, etiketler, saatler…) dahil edilir
-  const d = JSON.parse(JSON.stringify(DATA));
-  if (!document.getElementById('setupScreen').classList.contains('hidden')) { try { collectSetup(d); } catch(e) {} }
-  delete d.alert;
+  // Kurulum ekranı açıksa önce TÜM ayarlar kaydedilir, sonra dosya indirilir
+  if (!document.getElementById('setupScreen').classList.contains('hidden')) { try { collectSetup(DATA); saveData(DATA); } catch(e) {} }
+  const d = JSON.parse(JSON.stringify(DATA)); delete d.alert;
   const bigSlides = (d.slides||[]).filter(s => s.url && s.url.startsWith('data:') && s.url.length > 500000);
   if (bigSlides.length) {
     if (!confirm(`Dikkat: ${bigSlides.length} adet yerelden yüklü büyük medya dosyası var.\nBunlar data.js dosyasına dahil edilecek ve dosya büyük olabilir.\nDevam etmek istiyor musunuz?`)) return;
@@ -1742,7 +1742,7 @@ function exportDataJs() {
   const blob = new Blob([content], { type: 'text/javascript' }); const url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href = url; a.download = 'data.js';
   document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-  showToast('✓ data.js indirildi', 'ok');
+  showToast('✓ Tüm ayarlar kaydedildi ve data.js indirildi', 'ok');
 }
 
 function importDataJs(input) {
