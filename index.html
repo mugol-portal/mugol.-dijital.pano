@@ -482,6 +482,48 @@ body::after {
 .swatch:hover{transform:scale(1.12)}.swatch.on{border-color:#fff}
 #boardWrap .slide-yt iframe{width:100%;height:100%;border:0}
 body.idle, body.idle *{cursor:none!important}
+/* ── Açık tema (tam) ── */
+#boardWrap{background:var(--bg-main)}
+body[data-theme=light] .header{background:linear-gradient(90deg,#FFFFFF,#EAF0FA 50%,#FFFFFF);border-bottom:1px solid rgba(15,23,42,.1);box-shadow:none}
+body[data-theme=light] .h-name{color:#0F172A}
+body[data-theme=light] .h-date{background:rgba(16,185,129,.1);color:#047857}
+body[data-theme=light] .h-time{background:rgba(15,23,42,.04)}
+body[data-theme=light] .ph{background:linear-gradient(135deg,#DBEAFE,#BFDBFE);color:#1E3A8A;border-bottom:1px solid rgba(15,23,42,.08)}
+body[data-theme=light] .lt-start{color:#0F172A}
+body[data-theme=light] .lesson-item,body[data-theme=light] .ap-item{border-bottom-color:rgba(15,23,42,.08)}
+body[data-theme=light] .lesson-time{border-right-color:rgba(15,23,42,.08)}
+body[data-theme=light] .lesson-item:not(.active-row) .lesson-sub{color:#334155}
+body[data-theme=light] .center-clock-bar{background:linear-gradient(180deg,#FFFFFF,#F1F5F9)}
+body[data-theme=light] .ccb-clock{text-shadow:none}
+body[data-theme=light] .ccb-sess-label{color:#0F172A}
+body[data-theme=light] .ccb-sess-label.type-lesson{color:#2563EB}
+body[data-theme=light] .ccb-sess-label.type-break{color:#B45309}
+body[data-theme=light] .ccb-sess-label.type-lunch{color:#047857}
+body[data-theme=light] .ccb-sess-times,body[data-theme=light] .ccb-sess-remain{color:#475569}
+body[data-theme=light] .ccb-progress-wrap{background:rgba(15,23,42,.1)}
+body[data-theme=light] .slideshow{background:#E2E8F0}
+body[data-theme=light] .slide[class*="bg-"]:not(.bg-media){background:linear-gradient(135deg,#DBEAFE,#F8FAFC)!important}
+body[data-theme=light] .ac{background:rgba(255,255,255,.88);border-color:rgba(15,23,42,.1)}
+body[data-theme=light] .ac-title{color:#0F172A;text-shadow:none}
+body[data-theme=light] .ac-body{color:#334155}
+body[data-theme=light] .dot{background:rgba(15,23,42,.25)}
+body[data-theme=light] .weather-box{background:linear-gradient(135deg,#DBEAFE,#FFFFFF)}
+body[data-theme=light] .w-city{color:#1E293B}
+body[data-theme=light] .w-temp{color:#0F172A}
+body[data-theme=light] .ap-hdr{background:linear-gradient(90deg,#DBEAFE,#EFF6FF);color:#1E3A8A;border-bottom-color:rgba(15,23,42,.08)}
+body[data-theme=light] .ap-add-btn{background:rgba(15,23,42,.08);color:#1E3A8A}
+body[data-theme=light] .ap-text{color:#0F172A}
+body[data-theme=light] .duty-ticker-wrap{background:rgba(15,23,42,.05)}
+body[data-theme=light] .dt-tick-item{color:#0F172A}
+body[data-theme=light] .tick-wrap{background:#F8FAFC}
+body[data-theme=light] .tick-track,body[data-theme=light] .tick-track *{color:#0F172A}
+body[data-theme=light] .foot-brand{background:#F1F5F9}
+body[data-theme=light] .foot-brand span{color:#475569}
+body[data-theme=light] .foot-btn{color:#0F172A!important;background:rgba(15,23,42,.06)}
+body[data-theme=light] .foot-btn.edit-btn{background:rgba(37,99,235,.15);color:#1D4ED8!important}
+body[data-theme=light] .foot-btn.fs-btn{color:#1D4ED8!important}
+body[data-theme=light] .foot-data-btns{background:#F1F5F9!important}
+body[data-theme=light] .tick-lbl,body[data-theme=light] .duty-ticker-lbl{color:#fff}
 /* ── İsteğe bağlı bölümler ── */
 .hide-schedule .left-panel,.hide-clockbar .center-clock-bar,.hide-weather .weather-box,.hide-ann .ap,.hide-people .duty-ticker,.hide-brand .foot-brand,
 .hide-status .btn-status,.hide-status .st-chip,.hide-msg .btn-msg,.hide-ticker .tick-lbl,.hide-ticker .tick-wrap{display:none!important}
@@ -522,6 +564,7 @@ body.idle, body.idle *{cursor:none!important}
     </div>
     <div class="setup-card full">
       <div class="sc-title"><span>🎨</span> Görünüm & Çalışma Düzeni</div>
+      <div class="sf"><label>Tema</label><div id="themeBtns" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;"></div></div>
       <div class="sf"><label>Vurgu Rengi</label><div id="accentBtns" style="display:flex;gap:10px;flex-wrap:wrap;"></div></div>
       <div class="sf"><label>Görünecek Bölümler (isteğe bağlı)</label><div id="hideBtns" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px 16px;"></div><div class="sf-hint">İşaretini kaldırdığınız bölüm ekranda gizlenir, kalanlar yerini doldurur. Pano açıkken alttaki “👁 Bölümler” ile de değiştirebilirsiniz.</div></div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;">
@@ -531,6 +574,7 @@ body.idle, body.idle *{cursor:none!important}
       <div class="sf-hint" style="margin-bottom:14px;">Bu saatler arasında ekran kararır, yalnızca soluk bir saat görünür (gece 22:00 – sabah 07:00 gibi). Boş bırakırsanız kapalıdır. Ekrana tıklarsanız 10 dk uyanır.</div>
       <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:#fff;font-weight:700;"><input type="checkbox" id="s_voice" style="width:18px;height:18px;accent-color:var(--gold);"> Çağrı ve acil mesajları sesli oku</label>
       <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:#fff;font-weight:700;margin-top:12px;"><input type="checkbox" id="s_chime" style="width:18px;height:18px;accent-color:var(--gold);"> Program saatlerinde zil sesi çal</label>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:#fff;font-weight:700;margin-top:12px;"><input type="checkbox" id="s_special" style="width:18px;height:18px;accent-color:var(--gold);"> Resmî bayram ve anma günlerinde otomatik mesaj göster</label>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
         <button class="btn-add-row" style="margin:0" onclick="backupData()">⬇ Yedek Al (.json)</button>
         <button class="btn-add-row" style="margin:0" onclick="document.getElementById('restoreFile').click()">⬆ Yedek Yükle</button>
@@ -816,6 +860,7 @@ body.idle, body.idle *{cursor:none!important}
   <div class="foot-data-btns">
     <button class="foot-btn fs-btn" id="fsBtn" onclick="toggleFullscreen()">⛶ Tam Ekran</button>
     <button class="foot-btn btn-status" onclick="openStatusModal()">👥 Kim Nerede?</button>
+    <button class="foot-btn" onclick="cycleTheme()">🎨 Tema</button>
     <button class="foot-btn" onclick="openSectionsModal()">👁 Bölümler</button>
     <button class="foot-btn btn-msg" style="background:rgba(244,63,94,.3);border:1px solid rgba(244,63,94,.5)" onclick="openAlertModal()">📣 Ekrana Mesaj</button>
     <button class="foot-btn edit-btn" onclick="openSetupEdit()">⚙ Sistemi Düzenle</button>
@@ -1432,9 +1477,9 @@ function generateSchedule() {
     <tbody>${setupSchedule.map((r,idx)=>`
       <tr>
         <td style="padding:5px;"><input value="${r.type==='lesson'?'📖 Ana':'☕ Ara'}" readonly style="width:100px;background:transparent;color:${r.type==='lesson'?'#60A5FA':'var(--gold)'};border:none;font-size:14px;outline:none;font-weight:bold;"></td>
-        <td style="padding:5px;"><input value="${r.num}" oninput="setupSchedule[${idx}].num=this.value" style="width:100%;background:rgba(255,255,255,0.05);border:none;color:#fff;padding:8px;border-radius:6px;font-size:14px;"></td>
-        <td style="padding:5px;"><input type="time" value="${r.start}" oninput="setupSchedule[${idx}].start=this.value" style="width:100px;background:rgba(255,255,255,0.05);border:none;color:#fff;padding:8px;border-radius:6px;font-size:14px;"></td>
-        <td style="padding:5px;"><input type="time" value="${r.end}" oninput="setupSchedule[${idx}].end=this.value" style="width:100px;background:rgba(255,255,255,0.05);border:none;color:#fff;padding:8px;border-radius:6px;font-size:14px;"></td>
+        <td style="padding:5px;"><input value="${r.num}" oninput="setupSchedule[${idx}].num=this.value" onchange="setupSchedule[${idx}].num=this.value" style="width:100%;background:rgba(255,255,255,0.05);border:none;color:#fff;padding:8px;border-radius:6px;font-size:14px;"></td>
+        <td style="padding:5px;"><input type="time" value="${r.start}" oninput="setupSchedule[${idx}].start=this.value" onchange="setupSchedule[${idx}].start=this.value" style="width:100px;background:rgba(255,255,255,0.05);border:none;color:#fff;padding:8px;border-radius:6px;font-size:14px;"></td>
+        <td style="padding:5px;"><input type="time" value="${r.end}" oninput="setupSchedule[${idx}].end=this.value" onchange="setupSchedule[${idx}].end=this.value" style="width:100px;background:rgba(255,255,255,0.05);border:none;color:#fff;padding:8px;border-radius:6px;font-size:14px;"></td>
       </tr>`).join('')}
     </tbody>
   </table><div style="margin-top:15px;font-size:13px;color:var(--green-primary);font-weight:bold;">✓ ${setupSchedule.length} satır oluşturuldu</div>`;
@@ -1604,7 +1649,7 @@ function populateSetup(src) {
   document.getElementById('s_announcements').value = (d.announcements||[]).map(a=>a.text).join('\n');
   document.getElementById('s_ticker').value = (d.ticker||[]).join('\n');
   document.getElementById('s_sleepFrom').value = d.sleepFrom || ''; document.getElementById('s_sleepTo').value = d.sleepTo || '';
-  document.getElementById('s_voice').checked = !!d.voice; document.getElementById('s_chime').checked = !!d.chime;
+  document.getElementById('s_voice').checked = !!d.voice; document.getElementById('s_chime').checked = !!d.chime; document.getElementById('s_special').checked = d.special !== false;
   
   if (d.teachers && d.teachers.length) { setupTeachers = d.teachers.map(t => typeof t === 'object' ? { ...t, name: t.name||'', floor: t.floor||'' } : { name: t, floor: '' }); }
   else { setupTeachers = []; }
@@ -1630,7 +1675,7 @@ async function startBoard() {
   DATA.dutyTickerTitle  = document.getElementById('s_dutyTickerTitle').value.trim();
   DATA.staffColLabel    = document.getElementById('s_staffColLabel').value.trim();
   DATA.sleepFrom = document.getElementById('s_sleepFrom').value; DATA.sleepTo = document.getElementById('s_sleepTo').value;
-  DATA.voice = document.getElementById('s_voice').checked; DATA.chime = document.getElementById('s_chime').checked;
+  DATA.voice = document.getElementById('s_voice').checked; DATA.chime = document.getElementById('s_chime').checked; DATA.special = document.getElementById('s_special').checked;
 
   const city = document.getElementById('s_wCity').value.trim();
   if (weatherFetched) { DATA.weather = { ...weatherFetched }; }
@@ -1659,6 +1704,7 @@ async function startBoard() {
       return s.url.trim();
   });
 
+  syncScheduleFromDom();
   if (!setupSchedule.length) generateSchedule();
   DATA.schedule = setupSchedule;
 
@@ -1788,7 +1834,7 @@ const ST = {
 };
 function personState(t) {
   let s = t.status || 'in';
-  if (s !== 'in' && t.until) { const n = new Date(); if (n.getHours()*60 + n.getMinutes() >= toMinutes(t.until)) s = 'in'; }
+  if (s !== 'in' && (t.untilTs || t.until)) { const n = new Date(); if (t.untilTs ? Date.now() >= t.untilTs : n.getHours()*60 + n.getMinutes() >= toMinutes(t.until)) s = 'in'; }
   return s;
 }
 function statusChip(t) {
@@ -1810,7 +1856,7 @@ function openStatusModal() {
     { key:'b'+i, label:'🎂 Doğum günü (isteğe bağlı)', type:'date', value:t.bday || '' }
   ));
   openModal('👥 Kim Nerede?', f, () => {
-    ppl.forEach((t, i) => { t.status = getFieldVal('s'+i); t.note = getFieldVal('n'+i); t.until = getFieldVal('u'+i); t.bday = getFieldVal('b'+i); });
+    ppl.forEach((t, i) => { t.status = getFieldVal('s'+i); t.note = getFieldVal('n'+i); t.until = getFieldVal('u'+i); t.bday = getFieldVal('b'+i); t.untilTs = (t.until && t.status !== 'in') ? nextOcc(t.until) : 0; });
     saveData(DATA); buildTeachersTicker(); closeModal();
   });
 }
@@ -1912,7 +1958,42 @@ function applyAccent(c) {
 }
 function setAccent(c) { DATA.accent = c; applyAccent(c); saveData(DATA); drawSwatches(); }
 function drawSwatches() { document.getElementById('accentBtns').innerHTML = ACCENTS.map(c => `<div class="swatch${DATA.accent === c || (!DATA.accent && c === ACCENTS[0]) ? ' on' : ''}" style="background:${c}" onclick="setAccent('${c}')"></div>`).join(''); }
-drawSwatches(); applyAccent(DATA.accent);
+const THEMES = {
+  night:   { n:'Gece',      a:'#F59E0B', v:{} },
+  amoled:  { n:'Siyah',     a:'#F59E0B', v:{'--bg-main':'#000000','--bg-panel':'#050505','--bg-panel-light':'#0C0C0C'} },
+  ocean:   { n:'Okyanus',   a:'#06B6D4', v:{'--bg-main':'#02121A','--bg-panel':'#06202B','--bg-panel-light':'#0A2C3A'} },
+  forest:  { n:'Orman',     a:'#10B981', v:{'--bg-main':'#03120A','--bg-panel':'#07200F','--bg-panel-light':'#0B2C16'} },
+  wine:    { n:'Bordo',     a:'#F43F5E', v:{'--bg-main':'#12030A','--bg-panel':'#1E0610','--bg-panel-light':'#2A0A17'} },
+  violet:  { n:'Mor',       a:'#8B5CF6', v:{'--bg-main':'#0A0418','--bg-panel':'#120A28','--bg-panel-light':'#1A0F38'} },
+  contrast:{ n:'Yüksek Kontrast', a:'#FACC15', v:{'--bg-main':'#000000','--bg-panel':'#000000','--bg-panel-light':'#111111','--text-main':'#FFFFFF','--text-muted':'#CBD5E1','--border-light':'rgba(255,255,255,0.35)'} },
+  light:   { n:'Açık',      a:'#2563EB', v:{'--bg-main':'#EEF2F7','--bg-panel':'#FFFFFF','--bg-panel-light':'#F1F5F9','--text-main':'#0F172A','--text-muted':'#475569','--border-light':'rgba(15,23,42,0.12)','--gold-light':'#B45309'} },
+  auto:    { n:'Otomatik (gündüz açık)', a:null, v:{} }
+};
+const _thKeys = new Set();
+function effTheme() { const k = DATA.theme || 'night'; if (k !== 'auto') return THEMES[k] ? k : 'night'; const h = new Date().getHours(); return h >= 7 && h < 18 ? 'light' : 'night'; }
+function applyTheme() {
+  const k = effTheme(), st = document.getElementById('boardWrap').style;
+  _thKeys.forEach(x => st.removeProperty(x)); _thKeys.clear();
+  Object.entries(THEMES[k].v).forEach(([a, b]) => { st.setProperty(a, b); _thKeys.add(a); });
+  document.body.dataset.theme = k;
+}
+function drawThemes() {
+  const cur = DATA.theme || 'night';
+  document.getElementById('themeBtns').innerHTML = Object.entries(THEMES).map(([k, t]) => {
+    const bg = t.v['--bg-main'] || '#030812', ac = t.a || '#94A3B8';
+    return `<div class="block-btn" onclick="setTheme('${k}')" style="${cur === k ? 'outline:2px solid var(--gold);' : ''}"><span class="bb-icon" style="display:inline-block;width:26px;height:26px;border-radius:50%;background:${k === 'auto' ? 'linear-gradient(90deg,#EEF2F7 50%,#030812 50%)' : bg};border:3px solid ${ac};"></span><span class="bb-label">${t.n}</span></div>`;
+  }).join('');
+}
+function setTheme(k) { DATA.theme = k; if (THEMES[k].a) { DATA.accent = THEMES[k].a; applyAccent(DATA.accent); } applyTheme(); saveData(DATA); drawThemes(); drawSwatches(); }
+function cycleTheme() { const ks = Object.keys(THEMES); setTheme(ks[(ks.indexOf(DATA.theme || 'night') + 1) % ks.length]); showToast('🎨 Tema: ' + THEMES[DATA.theme].n, 'ok'); }
+const SPECIAL = { '01-01':'🎆 Yeni yılınız kutlu olsun!', '04-23':'🇹🇷 23 Nisan Ulusal Egemenlik ve Çocuk Bayramı kutlu olsun!', '05-01':'🤝 1 Mayıs Emek ve Dayanışma Günü kutlu olsun!', '05-19':'🇹🇷 19 Mayıs Atatürk’ü Anma, Gençlik ve Spor Bayramı kutlu olsun!', '07-15':'🇹🇷 15 Temmuz Demokrasi ve Millî Birlik Günü', '08-30':'🇹🇷 30 Ağustos Zafer Bayramı kutlu olsun!', '10-29':'🇹🇷 29 Ekim Cumhuriyet Bayramı kutlu olsun!', '11-10':'🕊 Atatürk’ü saygı ve özlemle anıyoruz (09:05)' };
+let _spShown = false;
+function specialCheck() {
+  if (_spShown || DATA.special === false) return; _spShown = true; const n = new Date();
+  const m = SPECIAL[String(n.getMonth()+1).padStart(2,'0') + '-' + String(n.getDate()).padStart(2,'0')]; if (!m || (DATA.alert && DATA.alert.text)) return;
+  try { const k = 'sp_' + n.toDateString(); if (localStorage.getItem(k)) return; localStorage.setItem(k, 1); DATA.alert = { id: Date.now(), type:'ti', text:m, until: Date.now() + 45000 }; saveData(DATA); } catch(e) {}
+}
+drawSwatches(); applyAccent(DATA.accent); drawThemes(); applyTheme();
 
 const SECTIONS = [['schedule','🕐 Zaman çizelgesi paneli (sol)'],['clockbar','⏱ Orta saat ve oturum çubuğu'],['weather','🌤 Hava durumu'],['ann','📋 Duyurular paneli'],['people','👤 Personel şeridi'],['status','👥 Durum etiketleri ve “Kim Nerede?” butonu'],['msg','📣 “Ekrana Mesaj” butonu'],['ticker','📢 Alt kayan yazı'],['brand','Dijital Pano yazısı']];
 function applyHide() { const h = DATA.hide || {}; SECTIONS.forEach(([k]) => document.body.classList.toggle('hide-' + k, !!h[k])); }
@@ -1956,9 +2037,27 @@ let _wl = null;
 async function keepAwake() { try { if ('wakeLock' in navigator && document.visibilityState === 'visible' && !_wl) { _wl = await navigator.wakeLock.request('screen'); _wl.addEventListener('release', () => { _wl = null; }); } } catch(e) {} }
 document.addEventListener('visibilitychange', keepAwake); document.addEventListener('click', keepAwake); keepAwake();
 // Yedekle / geri yükle
+function nextOcc(hhmm) { const [h, m] = hhmm.split(':').map(Number), d = new Date(); d.setHours(h, m, 0, 0); if (d.getTime() <= Date.now()) d.setDate(d.getDate() + 1); return d.getTime(); }
+function syncScheduleFromDom() {
+  document.querySelectorAll('#schPreview tbody tr').forEach((tr, i) => { const x = tr.querySelectorAll('input:not([readonly])'); if (setupSchedule[i] && x.length >= 3) { setupSchedule[i].num = x[0].value; setupSchedule[i].start = x[1].value; setupSchedule[i].end = x[2].value; } });
+}
+// Kurulum ekranındaki alanları (kaydedilmemiş olsa bile) verdiğimiz nesneye topla
+function collectSetup(D) {
+  const g = id => document.getElementById(id), v = id => g(id).value.trim();
+  D.schoolName = v('s_schoolName'); D.schoolSub = v('s_schoolSub'); D.scheduleTitle = v('s_scheduleTitle'); D.slotLabel = v('s_slotLabel'); D.breakLabel = v('s_breakLabel');
+  D.dutyTickerTitle = v('s_dutyTickerTitle'); D.staffColLabel = v('s_staffColLabel');
+  D.sleepFrom = g('s_sleepFrom').value; D.sleepTo = g('s_sleepTo').value; D.voice = g('s_voice').checked; D.chime = g('s_chime').checked; D.special = g('s_special').checked;
+  D.teachers = setupTeachers.filter(t => t.name.trim()).map(t => ({ ...t, name: t.name.trim(), floor: (t.floor || '').trim() }));
+  D.slides = setupSlides.filter(x => x.type === 'countdown' ? x.target : x.type === 'text' ? ((x.title || '').trim() || (x.body || '').trim()) : (x.url || '').trim());
+  syncScheduleFromDom(); if (setupSchedule.length) D.schedule = JSON.parse(JSON.stringify(setupSchedule));
+  D.announcements = g('s_announcements').value.split('\n').map(l => l.trim()).filter(Boolean).map(text => ({ type:'ti', typeLabel:'📢 Duyuru', text, date:new Date().toLocaleDateString('tr-TR') }));
+  D.ticker = g('s_ticker').value.split('\n').map(l => l.trim()).filter(Boolean);
+}
 function backupData() {
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(DATA)], { type:'application/json' }));
-  a.download = 'pano-yedek-' + new Date().toISOString().slice(0,10) + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); showToast('✓ Yedek indirildi', 'ok');
+  const D = JSON.parse(JSON.stringify(DATA));
+  if (!document.getElementById('setupScreen').classList.contains('hidden')) { try { collectSetup(D); } catch(e) {} }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(D)], { type:'application/json' }));
+  a.download = 'pano-yedek-' + new Date().toISOString().slice(0,10) + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); showToast('✓ Yedek indirildi (ekrandaki son değişiklikler dahil)', 'ok');
 }
 function restoreData(inp) {
   const f = inp.files[0]; if (!f) return; const r = new FileReader();
@@ -1973,7 +2072,7 @@ function tickExtras() {
   if ((ov.dataset.id || '') !== want) showAlert();
   const sig = (DATA.teachers || []).map(t => typeof t === 'object' ? personState(t) : 'in').join();
   if (sig !== _sig) { _sig = sig; buildTeachersTicker(); }
-  tickCountdowns(); chimeCheck(); birthdayCheck();
+  tickCountdowns(); chimeCheck(); birthdayCheck(); specialCheck(); if (DATA.theme === 'auto' && document.body.dataset.theme !== effTheme()) applyTheme();
   const sl = document.getElementById('sleepOverlay'), on = inSleep(); sl.classList.toggle('show', on);
   if (on) { const n = new Date(); document.getElementById('slT').textContent = String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0'); }
 }
@@ -1981,6 +2080,7 @@ setInterval(tickExtras, 1000);
 
 // Aynı tarayıcıdaki başka bir sekme "kumanda" olarak kullanılabilir
 window.addEventListener('storage', e => {
+  if (e.key === STORAGE_KEY) setTimeout(() => { applyTheme(); applyAccent(DATA.accent); applyHide(); drawThemes(); }, 0);
   if (e.key !== STORAGE_KEY || !e.newValue) return;
   try { Object.assign(DATA, mergeData(JSON.parse(e.newValue), DEFAULTS)); render(); showAlert(); } catch(err) {}
 });
