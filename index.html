@@ -1730,18 +1730,15 @@ function showToast(msg, type = 'ok') {
 }
 
 function exportDataJs() {
-  const d = DATA; const json = s => JSON.stringify(s, null, 2);
-  const teachers = (d.teachers||[]).map(t => typeof t === 'object' ? t : { name: t, floor: '' });
-  // Büyük base64 verileri uyar
+  // Kurulum ekranı açıksa, kaydedilmemiş değişiklikler (çizelge, etiketler, saatler…) dahil edilir
+  const d = JSON.parse(JSON.stringify(DATA));
+  if (!document.getElementById('setupScreen').classList.contains('hidden')) { try { collectSetup(d); } catch(e) {} }
+  delete d.alert;
   const bigSlides = (d.slides||[]).filter(s => s.url && s.url.startsWith('data:') && s.url.length > 500000);
   if (bigSlides.length) {
     if (!confirm(`Dikkat: ${bigSlides.length} adet yerelden yüklü büyük medya dosyası var.\nBunlar data.js dosyasına dahil edilecek ve dosya büyük olabilir.\nDevam etmek istiyor musunuz?`)) return;
   }
-  const content = `window.PANO_DATA = {
-  schoolName: ${JSON.stringify(d.schoolName)}, schoolSub: ${JSON.stringify(d.schoolSub)},
-  teachers: ${json(teachers)}, schedule: ${json(d.schedule)}, announcements: ${json(d.announcements)},
-  slides: ${json(d.slides)}, ticker: ${json(d.ticker)},
-};`;
+  const content = 'window.PANO_DATA = ' + JSON.stringify(d, null, 2) + ';';
   const blob = new Blob([content], { type: 'text/javascript' }); const url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href = url; a.download = 'data.js';
   document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
@@ -2051,6 +2048,7 @@ function collectSetup(D) {
   D.slides = setupSlides.filter(x => x.type === 'countdown' ? x.target : x.type === 'text' ? ((x.title || '').trim() || (x.body || '').trim()) : (x.url || '').trim());
   syncScheduleFromDom(); if (setupSchedule.length) D.schedule = JSON.parse(JSON.stringify(setupSchedule));
   D.announcements = g('s_announcements').value.split('\n').map(l => l.trim()).filter(Boolean).map(text => ({ type:'ti', typeLabel:'📢 Duyuru', text, date:new Date().toLocaleDateString('tr-TR') }));
+  const wc = v('s_wCity'); if (wc) D.weather = { ...(D.weather || {}), city: wc };
   D.ticker = g('s_ticker').value.split('\n').map(l => l.trim()).filter(Boolean);
 }
 function backupData() {
