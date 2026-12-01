@@ -457,6 +457,36 @@ body::after {
   .ac-body { font-size: 14px; }
   .ac-tag { font-size: 11px; padding: 5px 12px; margin-bottom: 12px; }
 }
+/* ── Kim Nerede? durum çipi ── */
+.st-chip{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.edit-box{max-height:90vh;overflow-y:auto}
+/* ── Ekrana anlık mesaj / çağrı ── */
+#alertOverlay{display:none;position:absolute;inset:0;z-index:60;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:40px;cursor:pointer;backdrop-filter:blur(14px);background:rgba(3,8,18,.93)}
+#alertOverlay.show{display:flex;animation:alIn .4s ease}
+@keyframes alIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes alBlink{50%{box-shadow:inset 0 0 0 8px var(--red-primary)}}
+.al-ic{font-size:clamp(40px,8vw,96px)}
+.al-tag{padding:6px 22px;border-radius:8px;font-weight:900;letter-spacing:4px;font-size:clamp(12px,1.6vw,20px);color:#fff;background:var(--blue-primary)}
+.al-txt{font-size:clamp(20px,4vw,56px);font-weight:800;line-height:1.25;max-width:90%;color:#fff}
+.al-x{font-size:12px;color:var(--text-muted)}
+#alertOverlay.urgent{background:rgba(70,5,20,.95)}
+#alertOverlay.urgent.show{animation:alIn .4s ease,alBlink 1.2s infinite}
+#alertOverlay.urgent .al-tag{background:var(--red-primary)}
+#alertOverlay.call .al-tag{background:var(--gold);color:#000}
+/* ── Uyku modu & imleç gizleme ── */
+#sleepOverlay{display:none;position:fixed;inset:0;z-index:9000;background:#000;align-items:center;justify-content:center;flex-direction:column;gap:10px;cursor:pointer}
+#sleepOverlay.show{display:flex}
+#sleepOverlay .sl-t{font-family:var(--font-mono);font-size:clamp(40px,10vw,130px);font-weight:800;color:var(--gold);opacity:.35}
+#sleepOverlay .sl-h{font-size:12px;color:#334155;letter-spacing:2px}
+.swatch{width:34px;height:34px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:.2s}
+.swatch:hover{transform:scale(1.12)}.swatch.on{border-color:#fff}
+#boardWrap .slide-yt iframe{width:100%;height:100%;border:0}
+body.idle, body.idle *{cursor:none!important}
+/* ── İsteğe bağlı bölümler ── */
+.hide-schedule .left-panel,.hide-clockbar .center-clock-bar,.hide-weather .weather-box,.hide-ann .ap,.hide-people .duty-ticker,.hide-brand .foot-brand,
+.hide-status .btn-status,.hide-status .st-chip,.hide-msg .btn-msg,.hide-ticker .tick-lbl,.hide-ticker .tick-wrap{display:none!important}
+.hide-weather.hide-ann .right-panel{display:none}
+.hide-ticker .foot-data-btns{margin-left:auto}
 </style>
 </head>
 <body>
@@ -485,6 +515,29 @@ body::after {
   </div>
 
   <div class="setup-grid">
+    <div class="setup-card full">
+      <div class="sc-title"><span>🧩</span> Kullanım Amacı (Hızlı Şablon)</div>
+      <div class="block-selector" id="presetBtns"></div>
+      <div class="sf-hint">Başlıkları ve etiketleri tek tıkla değiştirir; sonra dilediğiniz gibi düzenleyebilirsiniz. Programdaki isimleri güncellemek için “Programı Tabloya Dök”e basın.</div>
+    </div>
+    <div class="setup-card full">
+      <div class="sc-title"><span>🎨</span> Görünüm & Çalışma Düzeni</div>
+      <div class="sf"><label>Vurgu Rengi</label><div id="accentBtns" style="display:flex;gap:10px;flex-wrap:wrap;"></div></div>
+      <div class="sf"><label>Görünecek Bölümler (isteğe bağlı)</label><div id="hideBtns" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px 16px;"></div><div class="sf-hint">İşaretini kaldırdığınız bölüm ekranda gizlenir, kalanlar yerini doldurur. Pano açıkken alttaki “👁 Bölümler” ile de değiştirebilirsiniz.</div></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;">
+        <div class="sf" style="margin:0"><label>Uyku Modu Başlangıç</label><input type="time" id="s_sleepFrom"></div>
+        <div class="sf" style="margin:0"><label>Uyku Modu Bitiş</label><input type="time" id="s_sleepTo"></div>
+      </div>
+      <div class="sf-hint" style="margin-bottom:14px;">Bu saatler arasında ekran kararır, yalnızca soluk bir saat görünür (gece 22:00 – sabah 07:00 gibi). Boş bırakırsanız kapalıdır. Ekrana tıklarsanız 10 dk uyanır.</div>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:#fff;font-weight:700;"><input type="checkbox" id="s_voice" style="width:18px;height:18px;accent-color:var(--gold);"> Çağrı ve acil mesajları sesli oku</label>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:#fff;font-weight:700;margin-top:12px;"><input type="checkbox" id="s_chime" style="width:18px;height:18px;accent-color:var(--gold);"> Program saatlerinde zil sesi çal</label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
+        <button class="btn-add-row" style="margin:0" onclick="backupData()">⬇ Yedek Al (.json)</button>
+        <button class="btn-add-row" style="margin:0" onclick="document.getElementById('restoreFile').click()">⬆ Yedek Yükle</button>
+        <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restoreData(this)">
+      </div>
+      <div class="sf-hint">Veriler bu tarayıcıda saklanır. Telefon değiştirirseniz veya tarayıcı verisi silinirse yedekten geri yükleyebilirsiniz.</div>
+    </div>
     <div class="setup-card">
       <div class="sc-title"><span>🏢</span> Kurum / Mekan Bilgileri</div>
       <div class="sf">
@@ -502,7 +555,7 @@ body::after {
       </div>
       <div class="sf">
         <label>Ana Dilim Adı</label>
-        <input type="text" id="s_slotLabel" placeholder="Örn: Ders, Vardiya, Seans, Toplantı">
+        <input type="text" id="s_slotLabel" placeholder="Örn: Ders, Vardiya, Randevu, Toplantı">
         <div class="sf-hint">Zaman dilimlerindeki ana bloğun adı (Ders, Vardiya...).</div>
       </div>
       <div class="sf">
@@ -571,6 +624,8 @@ body::after {
         <button class="btn-add-row" onclick="addSetupSlide('text')" style="margin-top:0;">+ Metin (Duyuru) Slaytı</button>
         <button class="btn-add-row" onclick="addSetupSlide('image')" style="margin-top:0; background:rgba(16,185,129,0.1); border-color:rgba(16,185,129,0.3); color:#34D399;">+ Resim Slaytı</button>
         <button class="btn-add-row" onclick="addSetupSlide('video')" style="margin-top:0; background:rgba(139,92,246,0.1); border-color:rgba(139,92,246,0.3); color:#A78BFA;">+ Video Slaytı</button>
+        <button class="btn-add-row" onclick="addSetupSlide('countdown')" style="margin-top:0; background:rgba(245,158,11,0.1); border-color:rgba(245,158,11,0.3); color:#FBBF24;">+ Geri Sayım</button>
+        <button class="btn-add-row" onclick="addSetupSlide('youtube')" style="margin-top:0; background:rgba(244,63,94,0.1); border-color:rgba(244,63,94,0.3); color:#FB7185;">+ YouTube Slaytı</button>
       </div>
       <div class="sf-hint" style="margin-bottom: 15px;">Resim ve Videoları bilgisayarınızdan yükleyebilir veya geçerli bir URL girebilirsiniz. Videolar otomatik olarak sessiz oynatılır. <strong style="color:var(--gold);">Not:</strong> Büyük dosyalar tarayıcıda daha uzun süre yüklenebilir.</div>
 
@@ -726,6 +781,7 @@ body::after {
     
     <!-- Slayt Alanı (Dinamik Medya/Metin) -->
     <div class="slideshow" id="slideshow"></div>
+    <div id="alertOverlay" onclick="clearAlert()"></div>
   </div>
 
   <div class="right-panel">
@@ -759,11 +815,15 @@ body::after {
   <div class="tick-wrap"><div class="tick-track" id="tickerTrack"></div></div>
   <div class="foot-data-btns">
     <button class="foot-btn fs-btn" id="fsBtn" onclick="toggleFullscreen()">⛶ Tam Ekran</button>
+    <button class="foot-btn btn-status" onclick="openStatusModal()">👥 Kim Nerede?</button>
+    <button class="foot-btn" onclick="openSectionsModal()">👁 Bölümler</button>
+    <button class="foot-btn btn-msg" style="background:rgba(244,63,94,.3);border:1px solid rgba(244,63,94,.5)" onclick="openAlertModal()">📣 Ekrana Mesaj</button>
     <button class="foot-btn edit-btn" onclick="openSetupEdit()">⚙ Sistemi Düzenle</button>
   </div>
   <div class="foot-brand"><div class="foot-dot"></div><span>Dijital Pano</span></div>
 </div>
 
+<div id="sleepOverlay" onclick="_wake=Date.now()+600000"><div class="sl-t" id="slT">--:--</div><div class="sl-h">UYKU MODU · uyandırmak için tıklayın</div></div>
 <div class="pano-toast" id="panoToast"></div>
 </div><!-- /boardWrap -->
 
@@ -786,10 +846,10 @@ const DEFAULTS = {
   weather: { city:'', temp:'--', icon:'⛅', desc:'Hava durumu bekleniyor...' },
   
   schedule: [
-    { type:'lesson', num:'1. Ders', start:'08:00', end:'08:40' },
-    { type:'break',  num:'Teneffüs', start:'08:40', end:'08:50' },
-    { type:'lesson', num:'2. Ders', start:'08:50', end:'09:30' },
-    { type:'break',  num:'Teneffüs', start:'09:30', end:'09:40' }
+    { type:'lesson', num:'1. Dilim', start:'08:00', end:'08:40' },
+    { type:'break',  num:'Ara', start:'08:40', end:'08:50' },
+    { type:'lesson', num:'2. Dilim', start:'08:50', end:'09:30' },
+    { type:'break',  num:'Ara', start:'09:30', end:'09:40' }
   ],
   teachers: [],
   announcements: [],
@@ -864,7 +924,7 @@ function render() {
     const startMin = sh*60+sm, endMin = eh*60+em;
     const active = hhmm>=startMin && hhmm<endMin ? ' active-row' : '';
     const isBreak = s.type === 'break';
-    const slotLbl = DATA.slotLabel || 'Ders'; const brkLbl = DATA.breakLabel || 'Teneffüs';
+    const slotLbl = DATA.slotLabel || 'Dilim'; const brkLbl = DATA.breakLabel || 'Ara';
     const label = isBreak ? (s.num.includes('Öğle') || s.num.includes('Uzun Ara') ? '🍽 ' + s.num : '☕ ' + brkLbl) : '📖 ' + slotLbl;
     return `<div class="lesson-item ${s.type}${active}">
       <div class="lesson-dot"></div>
@@ -884,8 +944,9 @@ function render() {
 /* YENİ: Dinamik Slayt Oluşturucu */
 function buildSlideshow() {
   const ss = document.getElementById('slideshow');
-  const slides = DATA.slides || [];
-  
+  const _t = new Date(), today = _t.getFullYear()+'-'+String(_t.getMonth()+1).padStart(2,'0')+'-'+String(_t.getDate()).padStart(2,'0');
+  const slides = _activeSlides = (DATA.slides || []).filter(s => !s.until || s.until >= today);
+
   if (slides.length === 0) {
     ss.innerHTML = `<div class="ap-empty"><span>📺</span><br>Gösterilecek slayt yok.<br>Sistemi Düzenle > Slaytlar bölümünden içerik ekleyin.</div>`;
     clearInterval(slideTimer);
@@ -905,10 +966,16 @@ function buildSlideshow() {
       bgClass = 'bg-media';
       inner = `<video class="slide-media slide-video" muted loop playsinline preload="auto" style="background:#000;"><source src="${s.url}"></video>`;
     } 
+    else if (s.type === 'youtube') {
+      bgClass = 'bg-media';
+      const id = ytId(s.url);
+      inner = id ? `<div class="slide-media slide-yt" data-id="${id}"><div></div></div>` : `<div class="ap-empty"><span>⚠</span>Geçersiz YouTube bağlantısı</div>`;
+    }
     else {
       // Text / Card
-      bgClass = 'bg-text s1'; // Varsayılan renk
-      inner = `<div class="slide-inner"><div class="ac"><div class="ac-title">${s.title || ''}</div><div class="ac-body">${s.body || ''}</div></div></div>`;
+      bgClass = 'bg-text s1';
+      if (s.type === 'countdown') inner = `<div class="slide-inner"><div class="ac"><div class="ac-tag">⏳ GERİ SAYIM</div><div class="ac-title">${escHtml(s.title||'')}</div><div class="ac-body cd" data-t="${escHtml(s.target||'')}" style="font-size:54px;font-weight:800;font-family:var(--font-mono);color:var(--gold)"></div></div></div>`;
+      else inner = `<div class="slide-inner"><div class="ac"><div class="ac-title">${escHtml(s.title||'')}</div><div class="ac-body">${escHtml(s.body||'').replace(/\n/g,'<br>')}</div></div></div>`;
     }
 
     html += `<div class="slide ${bgClass} ${i===0?' active':''}" data-idx="${i}">${inner}</div>`;
@@ -951,7 +1018,7 @@ function buildTeachersTicker() {
   const html = teachers.map(t => {
     const name = typeof t === 'object' ? t.name : t;
     const floor = typeof t === 'object' && t.floor ? `<span class="dt-tick-floor">${t.floor}</span>` : '';
-    return `<span class="dt-tick-item"><span class="dt-tick-icon">👤</span> ${name} ${floor}</span>`;
+    return `<span class="dt-tick-item"><span class="dt-tick-icon">👤</span> ${name} ${floor}${typeof t === 'object' ? statusChip(t) : ''}</span>`;
   }).join(sep) + sep;
   
   track.innerHTML = html.repeat(2);
@@ -1003,7 +1070,7 @@ function initSlideshow() {
   startSlideProg();
 
   if (slides.length > 1) {
-    slideTimer = setInterval(() => goSlide(curSlide + 1), SLIDE_DUR);
+    scheduleNext();
   } else {
     const p = document.getElementById('slideProgBar');
     if (p) p.style.display = 'none';
@@ -1036,14 +1103,15 @@ function goSlide(n) {
     });
   }
 
-  startSlideProg();
+  startSlideProg(); scheduleNext();
 }
 
 function startSlideProg() {
+  ytSync();
   const bar = document.getElementById('slideProgBar');
   if (!bar) return;
   bar.style.transition = 'none'; bar.style.width = '0%';
-  requestAnimationFrame(() => { requestAnimationFrame(() => { bar.style.transition = `width ${SLIDE_DUR/1000}s linear`; bar.style.width = '100%'; }); });
+  requestAnimationFrame(() => { requestAnimationFrame(() => { bar.style.transition = `width ${slideDur()/1000}s linear`; bar.style.width = '100%'; }); });
 }
 
 const TR_DAYS   = ['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
@@ -1066,7 +1134,7 @@ function buildScheduleActive() {
     const [sh,sm] = s.start.split(':').map(Number); const [eh,em] = s.end.split(':').map(Number);
     const active = hhmm >= sh*60+sm && hhmm < eh*60+em;
     row.classList.toggle('active-row', active);
-    const _slot = DATA.slotLabel || 'Ders'; const _brk = DATA.breakLabel || 'Ara';
+    const _slot = DATA.slotLabel || 'Dilim'; const _brk = DATA.breakLabel || 'Ara';
     if (s.type === 'lesson') row.querySelector('.lesson-label').textContent = active ? ('▶ ' + _slot + ' Sürüyor') : ('📖 ' + _slot);
     else if (s.type === 'break') row.querySelector('.lesson-label').textContent = active ? ('▶ ' + _brk + ' Sürüyor') : ('☕ ' + _brk);
   });
@@ -1114,7 +1182,7 @@ function updateCenterSession() {
 
   const isLesson = found.type === 'lesson'; const isLunch = found.num && (found.num.includes('Öğle') || found.num.includes('Uzun Ara'));
   const typeKey = isLunch ? 'lunch' : isLesson ? 'lesson' : 'break';
-  const _sl = DATA.slotLabel || 'Ders'; const _bl = DATA.breakLabel || 'Mola';
+  const _sl = DATA.slotLabel || 'Dilim'; const _bl = DATA.breakLabel || 'Mola';
   const icons = { lesson:'📖 ' + _sl, break:'☕ ' + _bl, lunch:'🍽 Uzun Ara' };
 
   label.className = `ccb-sess-label type-${typeKey}`;
@@ -1342,7 +1410,7 @@ function generateSchedule() {
 
   setupSchedule = []; let cur = startMin;
   for (let i = 1; i <= count; i++) {
-    const _sLbl = (document.getElementById('s_slotLabel') && document.getElementById('s_slotLabel').value.trim()) || 'Ders';
+    const _sLbl = (document.getElementById('s_slotLabel') && document.getElementById('s_slotLabel').value.trim()) || 'Dilim';
     const lessonLabel = lessonMin >= 70 ? `Blok ${i}. ${_sLbl}` : `${i}. ${_sLbl}`;
     setupSchedule.push({ type:'lesson', num: lessonLabel, start: toHHMM(cur), end: toHHMM(cur + lessonMin) });
     cur += lessonMin;
@@ -1459,6 +1527,9 @@ function renderSetupSlides() {
         </div>`;
     }
 
+    if (s.type === 'countdown') div.innerHTML = `<div class="slide-manager-hdr"><span class="slide-manager-type" style="color:#FBBF24;">⏳ GERİ SAYIM · #${i+1}</span><div style="display:flex;gap:8px;align-items:center;">${orderBtns}<button class="del-row" style="font-size:14px;" onclick="removeSetupSlide(${i})">Sil ✕</button></div></div><div class="sf"><input type="text" placeholder="Başlık (örn: Bayrama kalan süre)" value="${escHtml(s.title||'')}" oninput="setupSlides[${i}].title=this.value"></div><div class="sf" style="margin-bottom:0;"><input type="datetime-local" value="${escHtml(s.target||'')}" oninput="setupSlides[${i}].target=this.value"></div>`;
+    if (s.type === 'youtube') div.innerHTML = `<div class="slide-manager-hdr"><span class="slide-manager-type" style="color:#FB7185;">▶ YOUTUBE · #${i+1}</span><div style="display:flex;gap:8px;align-items:center;">${orderBtns}<button class="del-row" style="font-size:14px;" onclick="removeSetupSlide(${i})">Sil ✕</button></div></div><div class="sf" style="margin-bottom:4px;"><input type="text" placeholder="https://www.youtube.com/watch?v=... veya youtu.be/..." value="${escHtml(s.url||'')}" oninput="setupSlides[${i}].url=this.value;this.nextElementSibling.textContent=ytId(this.value)?'✓ Video bulundu':'⚠ Geçersiz bağlantı'"><div class="sf-hint" style="color:${ytId(s.url)?'var(--green-primary)':'var(--text-muted)'}">${s.url ? (ytId(s.url) ? '✓ Video bulundu' : '⚠ Geçersiz bağlantı') : 'Sessiz oynar, tekrar eder. İnternet gerekir. Süre boşsa 30 sn.'}</div></div>`;
+    div.insertAdjacentHTML('beforeend', `<div class="slide-upload-row" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.05);"><span class="slide-url-or">⏱ Süre (sn)</span><input type="number" min="3" max="120" placeholder="8" value="${s.dur||''}" oninput="setupSlides[${i}].dur=this.value" style="width:80px;background:#030812;border:1px solid rgba(255,255,255,0.08);border-radius:6px;color:#fff;padding:7px 10px;"><span class="slide-url-or">📅 Şu tarihe kadar göster</span><input type="date" value="${s.until||''}" oninput="setupSlides[${i}].until=this.value" style="background:#030812;border:1px solid rgba(255,255,255,0.08);border-radius:6px;color:#fff;padding:7px 10px;"></div>`);
     list.appendChild(div);
   });
 }
@@ -1532,8 +1603,10 @@ function populateSetup(src) {
   document.getElementById('s_staffColLabel').value   = d.staffColLabel  || '';
   document.getElementById('s_announcements').value = (d.announcements||[]).map(a=>a.text).join('\n');
   document.getElementById('s_ticker').value = (d.ticker||[]).join('\n');
+  document.getElementById('s_sleepFrom').value = d.sleepFrom || ''; document.getElementById('s_sleepTo').value = d.sleepTo || '';
+  document.getElementById('s_voice').checked = !!d.voice; document.getElementById('s_chime').checked = !!d.chime;
   
-  if (d.teachers && d.teachers.length) { setupTeachers = d.teachers.map(t => typeof t === 'object' ? { name: t.name||'', floor: t.floor||'' } : { name: t, floor: '' }); }
+  if (d.teachers && d.teachers.length) { setupTeachers = d.teachers.map(t => typeof t === 'object' ? { ...t, name: t.name||'', floor: t.floor||'' } : { name: t, floor: '' }); }
   else { setupTeachers = []; }
   renderTeacherTable();
 
@@ -1556,6 +1629,8 @@ async function startBoard() {
   DATA.breakLabel       = document.getElementById('s_breakLabel').value.trim();
   DATA.dutyTickerTitle  = document.getElementById('s_dutyTickerTitle').value.trim();
   DATA.staffColLabel    = document.getElementById('s_staffColLabel').value.trim();
+  DATA.sleepFrom = document.getElementById('s_sleepFrom').value; DATA.sleepTo = document.getElementById('s_sleepTo').value;
+  DATA.voice = document.getElementById('s_voice').checked; DATA.chime = document.getElementById('s_chime').checked;
 
   const city = document.getElementById('s_wCity').value.trim();
   if (weatherFetched) { DATA.weather = { ...weatherFetched }; }
@@ -1575,10 +1650,11 @@ async function startBoard() {
     } catch(e) { DATA.weather = { city:city.toUpperCase(), temp:'--', icon:'🌡', desc:'Veri alınamadı' }; }
   }
 
-  DATA.teachers = setupTeachers.filter(t => t.name.trim()).map(t => ({ name: t.name.trim(), floor: t.floor.trim() }));
+  DATA.teachers = setupTeachers.filter(t => t.name.trim()).map(t => ({ ...t, name: t.name.trim(), floor: t.floor.trim() }));
   
   // Slaytları kaydet (Boş olan url veya metinleri eleyerek)
   DATA.slides = setupSlides.filter(s => {
+      if(s.type === 'countdown') return s.target;
       if(s.type === 'text') return s.title.trim() || s.body.trim();
       return s.url.trim();
   });
@@ -1704,6 +1780,230 @@ document.addEventListener('fullscreenchange', () => {
 document.addEventListener('keydown', e => {
   if (e.key === 'F11') { e.preventDefault(); toggleFullscreen(); }
 });
+
+/* ══════════ KİM NEREDE? · EKRANA MESAJ · ŞABLONLAR ══════════ */
+const ST = {
+  in:['✅','Yerinde','#34D399'], meet:['🗓','Toplantıda','#60A5FA'], out:['🚪','Dışarıda','#F59E0B'],
+  busy:['⛔','Meşgul','#F43F5E'], leave:['🏖','İzinli','#A78BFA'], duty:['🛡','Görevde','#10B981']
+};
+function personState(t) {
+  let s = t.status || 'in';
+  if (s !== 'in' && t.until) { const n = new Date(); if (n.getHours()*60 + n.getMinutes() >= toMinutes(t.until)) s = 'in'; }
+  return s;
+}
+function statusChip(t) {
+  const s = personState(t), a = ST[s] || ST.in, live = s === (t.status || 'in');
+  const note = live && t.note ? ' · ' + escHtml(t.note) : '';
+  const un = live && s !== 'in' && t.until ? ' · ⏱ ' + t.until : '';
+  const base = (s === 'in' && !(live && t.note)) ? '' : `<span class="st-chip" style="--c:${a[2]}">${a[0]} ${a[1]}${note}${un}</span>`;
+  return (bdayToday(t) ? '<span class="st-chip" style="--c:#EC4899">🎂 Doğum günü!</span>' : '') + base;
+}
+function openStatusModal() {
+  const ppl = DATA.teachers || [];
+  if (!ppl.length) { showToast('✗ Önce Sistemi Düzenle’den personel ekleyin', 'err'); return; }
+  const opts = Object.entries(ST).map(([v, a]) => ({ v, l: a[0] + ' ' + a[1] }));
+  const f = [];
+  ppl.forEach((t, i) => f.push(
+    { key:'s'+i, label:t.name, type:'select', value:t.status || 'in', options:opts },
+    { key:'n'+i, label:'Not (örn: Müdür odasında, 2. katta)', value:escHtml(t.note || '') },
+    { key:'u'+i, label:'Bu saatte otomatik “Yerinde” olsun', type:'time', value:t.until || '' },
+    { key:'b'+i, label:'🎂 Doğum günü (isteğe bağlı)', type:'date', value:t.bday || '' }
+  ));
+  openModal('👥 Kim Nerede?', f, () => {
+    ppl.forEach((t, i) => { t.status = getFieldVal('s'+i); t.note = getFieldVal('n'+i); t.until = getFieldVal('u'+i); t.bday = getFieldVal('b'+i); });
+    saveData(DATA); buildTeachersTicker(); closeModal();
+  });
+}
+
+let _beepId = 0;
+function beep(a) {
+  if (a.type === 'ti' || _beepId === a.id) return; _beepId = a.id;
+  try {
+    const c = new (window.AudioContext || window.webkitAudioContext)();
+    [0, .25].forEach(d => { const o = c.createOscillator(), g = c.createGain(); o.connect(g); g.connect(c.destination);
+      o.frequency.value = a.type === 'urgent' ? 880 : 660; g.gain.value = .15; o.start(c.currentTime + d); o.stop(c.currentTime + d + .18); });
+  } catch(e) {}
+}
+function showAlert() {
+  const a = DATA.alert, ov = document.getElementById('alertOverlay');
+  if (!a || !a.text) { ov.className = ''; ov.dataset.id = ''; return; }
+  const M = { ti:['📣','DUYURU'], urgent:['🚨','ACİL'], call:['🔔','ÇAĞRI'] }[a.type] || ['📣','DUYURU'];
+  ov.className = 'show ' + a.type; ov.dataset.id = a.id;
+  ov.innerHTML = `<div class="al-ic">${M[0]}</div><div class="al-tag">${M[1]}</div><div class="al-txt">${escHtml(a.text)}</div><div class="al-x">Kapatmak için tıklayın</div>`;
+  beep(a);
+  if (DATA.voice && a.type !== 'ti' && _spokeId !== a.id) { _spokeId = a.id; try { const u = new SpeechSynthesisUtterance(a.text); u.lang = 'tr-TR'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch(e) {} }
+}
+let _spokeId = 0;
+function clearAlert() { DATA.alert = null; saveData(DATA); showAlert(); }
+function openAlertModal() {
+  openModal('📣 Ekrana Mesaj Gönder', [
+    { key:'type', label:'Tür', type:'select', value:'ti', options:[{v:'ti',l:'📣 Duyuru'},{v:'call',l:'🔔 Çağrı (kişiyi çağır)'},{v:'urgent',l:'🚨 Acil'}] },
+    { key:'text', label:'Mesaj (boş bırakıp kaydederseniz mesaj kalkar)', type:'textarea', value:DATA.alert ? escHtml(DATA.alert.text) : '' },
+    { key:'dur', label:'Ne kadar kalsın?', type:'select', value:'60', options:[{v:'30',l:'30 saniye'},{v:'60',l:'1 dakika'},{v:'300',l:'5 dakika'},{v:'0',l:'Ben kapatana kadar'}] }
+  ], () => {
+    const text = getFieldVal('text'), d = +getFieldVal('dur');
+    DATA.alert = text ? { id:Date.now(), type:getFieldVal('type'), text, until:d ? Date.now() + d*1000 : 0 } : null;
+    saveData(DATA); showAlert(); closeModal();
+  });
+}
+
+function ytId(u) {
+  u = String(u || '').trim();
+  const m = u.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/))([\w-]{11})/);
+  return m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : '');
+}
+function ytEmbed(u) { const id = ytId(u); return id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&rel=0&modestbranding=1&playsinline=1` : ''; }
+// YouTube IFrame API: yalnızca aktif slaytın videosu yüklenir; oynatılamayan video atlanır
+let _ytQ = [];
+function ytLoadApi(cb) {
+  if (window.YT && YT.Player) return cb(); _ytQ.push(cb);
+  if (document.getElementById('ytApi')) return;
+  window.onYouTubeIframeAPIReady = () => _ytQ.splice(0).forEach(f => f());
+  const t = document.createElement('script'); t.id = 'ytApi'; t.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(t);
+}
+function ytFail(h) {
+  h._fail = true; h._p = null;
+  h.innerHTML = '<div class="ap-empty" style="height:100%;justify-content:center;"><span>⚠</span>Bu video gömülü oynatılamıyor<br>(video sahibi izin vermemiş olabilir)</div>';
+  const ok = [...document.querySelectorAll('.slide')].some(sl => { const y = sl.querySelector('.slide-yt'); return !(y && y._fail); });
+  if (ok && _activeSlides.length > 1) setTimeout(() => { if (h.closest('.slide').classList.contains('active')) goSlide(curSlide + 1); }, 1500);
+}
+function ytSync() {
+  document.querySelectorAll('.slide-yt').forEach(h => {
+    const on = h.closest('.slide').classList.contains('active');
+    if (on && h._fail) { ytFail(h); return; }
+    if (on && !h._p) {
+      ytLoadApi(() => {
+        if (h._p || h._fail || !h.closest('.slide').classList.contains('active')) return;
+        h.innerHTML = '<div></div>';
+        h._p = new YT.Player(h.firstChild, { videoId: h.dataset.id, width: '100%', height: '100%', host: 'https://www.youtube-nocookie.com',
+          playerVars: { autoplay: 1, mute: 1, controls: 0, loop: 1, playlist: h.dataset.id, rel: 0, modestbranding: 1, playsinline: 1 },
+          events: { onReady: e => { e.target.mute(); e.target.playVideo(); }, onError: () => ytFail(h) } });
+      });
+    } else if (!on && h._p) { try { h._p.destroy(); } catch(e) {} h._p = null; h.innerHTML = '<div></div>'; }
+  });
+}
+let _activeSlides = [], _paused = false;
+function slideDur() { const s = _activeSlides[curSlide]; return ((s && +s.dur) || (s && s.type === 'youtube' ? 30 : 8)) * 1000; }
+function scheduleNext() { clearTimeout(slideTimer); if (_activeSlides.length > 1 && !_paused) slideTimer = setTimeout(() => goSlide(curSlide + 1), slideDur()); }
+function toggleSlidePause() {
+  _paused = !_paused; const b = document.getElementById('slideProgBar');
+  if (_paused) { clearTimeout(slideTimer); if (b) b.style.opacity = .25; } else { if (b) b.style.opacity = 1; startSlideProg(); scheduleNext(); }
+  showToast(_paused ? '⏸ Slayt durduruldu (Boşluk: devam)' : '▶ Slayt devam ediyor', 'ok');
+}
+document.addEventListener('keydown', e => {
+  if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || modal.classList.contains('open') || !document.getElementById('boardWrap').classList.contains('visible')) return;
+  if (e.key === 'ArrowRight') goSlide(curSlide + 1); else if (e.key === 'ArrowLeft') goSlide(curSlide - 1);
+  else if (e.key === ' ') { e.preventDefault(); toggleSlidePause(); }
+});
+function tickCountdowns() {
+  const p = n => String(n).padStart(2, '0');
+  document.querySelectorAll('.cd').forEach(el => {
+    const d = new Date(el.dataset.t) - Date.now();
+    if (isNaN(d)) { el.textContent = '—'; return; }
+    if (d <= 0) { el.textContent = 'Süre doldu'; return; }
+    const dd = Math.floor(d/864e5), h = Math.floor(d%864e5/36e5), m = Math.floor(d%36e5/6e4), sc = Math.floor(d%6e4/1e3);
+    el.textContent = (dd ? dd + ' gün ' : '') + p(h) + ':' + p(m) + ':' + p(sc);
+  });
+}
+const ACCENTS = ['#F59E0B','#3B82F6','#10B981','#8B5CF6','#F43F5E','#06B6D4'];
+function applyAccent(c) {
+  if (!c) return; const n = parseInt(c.slice(1), 16), st = document.documentElement.style;
+  st.setProperty('--gold', c); st.setProperty('--gold-glow', `rgba(${n>>16},${n>>8&255},${n&255},.35)`); st.setProperty('--border-gold', `rgba(${n>>16},${n>>8&255},${n&255},.2)`);
+}
+function setAccent(c) { DATA.accent = c; applyAccent(c); saveData(DATA); drawSwatches(); }
+function drawSwatches() { document.getElementById('accentBtns').innerHTML = ACCENTS.map(c => `<div class="swatch${DATA.accent === c || (!DATA.accent && c === ACCENTS[0]) ? ' on' : ''}" style="background:${c}" onclick="setAccent('${c}')"></div>`).join(''); }
+drawSwatches(); applyAccent(DATA.accent);
+
+const SECTIONS = [['schedule','🕐 Zaman çizelgesi paneli (sol)'],['clockbar','⏱ Orta saat ve oturum çubuğu'],['weather','🌤 Hava durumu'],['ann','📋 Duyurular paneli'],['people','👤 Personel şeridi'],['status','👥 Durum etiketleri ve “Kim Nerede?” butonu'],['msg','📣 “Ekrana Mesaj” butonu'],['ticker','📢 Alt kayan yazı'],['brand','Dijital Pano yazısı']];
+function applyHide() { const h = DATA.hide || {}; SECTIONS.forEach(([k]) => document.body.classList.toggle('hide-' + k, !!h[k])); }
+function setSection(k, show) { DATA.hide = DATA.hide || {}; DATA.hide[k] = !show; applyHide(); saveData(DATA); }
+function drawHideBtns() {
+  document.getElementById('hideBtns').innerHTML = SECTIONS.map(([k, l]) => `<label style="display:flex;align-items:center;gap:10px;font-size:13px;color:#fff;cursor:pointer;padding:6px 0;"><input type="checkbox" ${(DATA.hide || {})[k] ? '' : 'checked'} onchange="setSection('${k}',this.checked)" style="width:18px;height:18px;accent-color:var(--gold);"> ${l}</label>`).join('');
+}
+function openSectionsModal() {
+  const o = [{ v:'1', l:'Göster' }, { v:'0', l:'Gizle' }];
+  openModal('👁 Ekranda Görünecek Bölümler', SECTIONS.map(([k, l]) => ({ key:'h_' + k, label:l, type:'select', value:(DATA.hide || {})[k] ? '0' : '1', options:o })),
+    () => { DATA.hide = {}; SECTIONS.forEach(([k]) => { DATA.hide[k] = getFieldVal('h_' + k) === '0'; }); applyHide(); saveData(DATA); drawHideBtns(); closeModal(); });
+}
+drawHideBtns(); applyHide();
+let _wake = 0;
+function inSleep() {
+  const f = DATA.sleepFrom, t = DATA.sleepTo; if (!f || !t || Date.now() < _wake || (DATA.alert && DATA.alert.text)) return false;
+  const n = new Date(), m = n.getHours()*60 + n.getMinutes(), a = toMinutes(f), b = toMinutes(t);
+  return a < b ? (m >= a && m < b) : (m >= a || m < b);
+}
+let _idleT; document.addEventListener('mousemove', () => { document.body.classList.remove('idle'); clearTimeout(_idleT); _idleT = setTimeout(() => document.body.classList.add('idle'), 3000); });
+function bdayToday(t) { const n = new Date(); return !!(t && t.bday) && t.bday.slice(5) === String(n.getMonth()+1).padStart(2,'0') + '-' + String(n.getDate()).padStart(2,'0'); }
+let _bdShown = false, _chimeMin = '';
+function chime() {
+  try { const c = new (window.AudioContext || window.webkitAudioContext)();
+    [523, 659, 784].forEach((f, i) => { const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + i*.22; o.type = 'sine'; o.frequency.value = f; o.connect(g); g.connect(c.destination);
+      g.gain.setValueAtTime(.2, t); g.gain.exponentialRampToValueAtTime(.001, t + .5); o.start(t); o.stop(t + .5); });
+  } catch(e) {}
+}
+function chimeCheck() {
+  if (!DATA.chime) return; const n = new Date(), hm = String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0');
+  if (hm === _chimeMin || n.getSeconds() > 5) return;
+  if ((DATA.schedule || []).some(x => x.start === hm)) { _chimeMin = hm; chime(); }
+}
+function birthdayCheck() {
+  if (_bdShown) return; const bd = (DATA.teachers || []).filter(bdayToday).map(t => t.name); if (!bd.length) return; _bdShown = true;
+  try { const k = 'bday_' + new Date().toDateString(); if (localStorage.getItem(k)) return; localStorage.setItem(k, 1);
+    DATA.alert = { id: Date.now(), type: 'ti', text: '🎂 Doğum günü kutlu olsun: ' + bd.join(', ') + ' 🎉', until: Date.now() + 30000 }; saveData(DATA); } catch(e) {}
+}
+// Ekran uyumasın (Wake Lock)
+let _wl = null;
+async function keepAwake() { try { if ('wakeLock' in navigator && document.visibilityState === 'visible' && !_wl) { _wl = await navigator.wakeLock.request('screen'); _wl.addEventListener('release', () => { _wl = null; }); } } catch(e) {} }
+document.addEventListener('visibilitychange', keepAwake); document.addEventListener('click', keepAwake); keepAwake();
+// Yedekle / geri yükle
+function backupData() {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(DATA)], { type:'application/json' }));
+  a.download = 'pano-yedek-' + new Date().toISOString().slice(0,10) + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); showToast('✓ Yedek indirildi', 'ok');
+}
+function restoreData(inp) {
+  const f = inp.files[0]; if (!f) return; const r = new FileReader();
+  r.onload = () => { try { const d = JSON.parse(r.result); if (!d || typeof d !== 'object') throw 0; DATA = mergeData(d, DEFAULTS); saveData(DATA); populateSetup(DATA); drawHideBtns(); applyHide(); applyAccent(DATA.accent); showToast('✓ Yedek yüklendi', 'ok'); } catch(e) { showToast('✗ Geçersiz yedek dosyası', 'err'); } inp.value = ''; };
+  r.readAsText(f);
+}
+let _sig = '';
+function tickExtras() {
+  if (DATA.alert && DATA.alert.until && Date.now() > DATA.alert.until) { DATA.alert = null; saveData(DATA); }
+  const ov = document.getElementById('alertOverlay');
+  const want = DATA.alert && DATA.alert.text ? String(DATA.alert.id) : '';
+  if ((ov.dataset.id || '') !== want) showAlert();
+  const sig = (DATA.teachers || []).map(t => typeof t === 'object' ? personState(t) : 'in').join();
+  if (sig !== _sig) { _sig = sig; buildTeachersTicker(); }
+  tickCountdowns(); chimeCheck(); birthdayCheck();
+  const sl = document.getElementById('sleepOverlay'), on = inSleep(); sl.classList.toggle('show', on);
+  if (on) { const n = new Date(); document.getElementById('slT').textContent = String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0'); }
+}
+setInterval(tickExtras, 1000);
+
+// Aynı tarayıcıdaki başka bir sekme "kumanda" olarak kullanılabilir
+window.addEventListener('storage', e => {
+  if (e.key !== STORAGE_KEY || !e.newValue) return;
+  try { Object.assign(DATA, mergeData(JSON.parse(e.newValue), DEFAULTS)); render(); showAlert(); } catch(err) {}
+});
+
+const PRESETS = {
+  school:  { i:'🏫', n:'Okul',            v:{ scheduleTitle:'Ders Programı',   slotLabel:'Ders',     breakLabel:'Teneffüs', dutyTickerTitle:'NÖBETÇİ ÖĞRETMENLER', staffColLabel:'Ad Soyad' }, s:[ '08:00',40,10,8,[5,30] ] },
+  office:  { i:'🏢', n:'Ofis / Şirket',   v:{ scheduleTitle:'Günün Akışı',     slotLabel:'Toplantı', breakLabel:'Mola',     dutyTickerTitle:'EKİP DURUMU',        staffColLabel:'Çalışan' }, s:[ '09:00',45,15,8,[4,60] ] },
+  clinic:  { i:'🏥', n:'Klinik / Hastane',v:{ scheduleTitle:'Randevu Saatleri',slotLabel:'Randevu',  breakLabel:'Ara',      dutyTickerTitle:'NÖBETÇİ PERSONEL',   staffColLabel:'Doktor / Personel' }, s:[ '08:30',20,5,18,[9,45] ] },
+  hotel:   { i:'🏨', n:'Otel / Lobi',     v:{ scheduleTitle:'Günlük Program',  slotLabel:'Etkinlik', breakLabel:'Ara',      dutyTickerTitle:'RESEPSİYON EKİBİ',   staffColLabel:'Görevli' }, s:[ '09:00',60,15,8,[4,60] ] },
+  factory: { i:'🏭', n:'Fabrika / Vardiya',v:{ scheduleTitle:'Vardiya Planı',  slotLabel:'Vardiya',  breakLabel:'Mola',     dutyTickerTitle:'VARDİYA SORUMLULARI',staffColLabel:'Sorumlu' }, s:[ '06:00',120,15,4,[2,30] ] }
+};
+function applyPreset(k) {
+  const p = PRESETS[k];
+  Object.entries(p.v).forEach(([id, v]) => { document.getElementById('s_' + id).value = v; });
+  const [st, mn, br, ct, lu] = p.s, $ = id => document.getElementById(id);
+  $('sch_start').value = st; $('sch_lessonMin').value = mn; $('sch_breakMin').value = br; $('sch_count').value = ct;
+  $('sch_hasLunch').checked = !!lu; $('lunchOpts').style.display = lu ? 'flex' : 'none';
+  if (lu) { $('sch_lunchAfter').value = lu[0]; $('sch_lunchMin').value = lu[1]; }
+  generateSchedule();
+  showToast('✓ ' + p.n + ' şablonu ve çizelgesi uygulandı', 'ok');
+}
+document.getElementById('presetBtns').innerHTML = Object.entries(PRESETS).map(([k, p]) =>
+  `<div class="block-btn" onclick="applyPreset('${k}')"><span class="bb-icon">${p.i}</span><span class="bb-label">${p.n}</span></div>`).join('');
 
 const _saved = loadData();
 if (_saved) Object.assign(DATA, mergeData(_saved, DEFAULTS));
