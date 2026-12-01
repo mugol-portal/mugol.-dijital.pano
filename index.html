@@ -213,6 +213,8 @@ body::after {
 .tick-lbl { background: linear-gradient(90deg, var(--red-dark), var(--red-primary)); padding: 0 22px; display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #fff; border-right: 1px solid rgba(244,63,94,0.3); z-index: 2; }
 .tick-wrap { flex: 1; overflow: hidden; position: relative; display: flex; align-items: center; background: #030812; }
 .tick-track { display: flex; align-items: center; white-space: nowrap; animation: tickScroll 45s linear infinite; }
+@keyframes tickLoop { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.tick-track,.duty-ticker-track{flex:none;will-change:transform}
 @keyframes tickScroll { 0% { transform: translateX(100vw); } 100% { transform: translateX(-100%); } }
 .t-item { font-size: 15px; font-weight: 500; color: rgba(241,245,249,0.85); padding: 0 36px; }
 .t-sep { color: var(--gold); font-size: 14px; opacity: 0.6; }
@@ -482,6 +484,7 @@ body::after {
 .swatch:hover{transform:scale(1.12)}.swatch.on{border-color:#fff}
 #boardWrap .slide-yt iframe{width:100%;height:100%;border:0}
 body.idle, body.idle *{cursor:none!important}
+body.idle .foot-data-btns{display:none!important}
 /* ── Açık tema (tam) ── */
 #boardWrap{background:var(--bg-main)}
 body[data-theme=light] .header{background:linear-gradient(90deg,#FFFFFF,#EAF0FA 50%,#FFFFFF);border-bottom:1px solid rgba(15,23,42,.1);box-shadow:none}
@@ -1054,8 +1057,7 @@ function buildTeachersTicker() {
   const teachers = DATA.teachers || [];
   
   if (teachers.length === 0) {
-    track.innerHTML = '<span class="dt-tick-item" style="color:var(--text-muted); font-style:italic;">Henüz görevli personel girişi yapılmadı.</span>';
-    track.style.animation = 'none';
+    marquee(track, '<span class="dt-tick-item" style="color:var(--text-muted); font-style:italic;">Henüz görevli personel girişi yapılmadı.</span><span class="t-sep" style="margin:0 15px;">◆</span>', 70);
     return;
   }
   
@@ -1066,8 +1068,7 @@ function buildTeachersTicker() {
     return `<span class="dt-tick-item"><span class="dt-tick-icon">👤</span> ${name} ${floor}${typeof t === 'object' ? statusChip(t) : ''}</span>`;
   }).join(sep) + sep;
   
-  track.innerHTML = html.repeat(2);
-  track.style.animation = 'tickScroll 35s linear infinite';
+  marquee(track, html, 70);
 }
 
 function buildTicker() {
@@ -1075,15 +1076,26 @@ function buildTicker() {
   const items = DATA.ticker || [];
   
   if (items.length === 0) {
-     track.innerHTML = '<span class="t-item" style="color:var(--text-muted); font-style:italic;">Şu an aktif bir kayan yazı bulunmuyor.</span>';
-     track.style.animation = 'none';
+     marquee(track, '<span class="t-item" style="color:var(--text-muted); font-style:italic;">Şu an aktif bir kayan yazı bulunmuyor.</span><span class="t-sep">◆</span>', 80);
      return;
   }
   
   const sep = '<span class="t-sep">◆</span>';
-  track.innerHTML = (items.map(t=>`<span class="t-item">${t}</span>`).join(sep)+sep).repeat(2);
-  track.style.animation = 'tickScroll 45s linear infinite';
+  marquee(track, items.map(t=>`<span class="t-item">${t}</span>`).join(sep) + sep, 80);
 }
+// Kesintisiz kayan yazı: içerik ekranı dolduracak kadar çoğaltılır, iki eş yarım yan yana akar (boşluk kalmaz)
+function marquee(track, unit, speed) {
+  track.style.animation = 'none';
+  track.innerHTML = '<span style="display:inline-flex;align-items:center;">' + unit + '</span>';
+  const gw = track.firstChild.getBoundingClientRect().width, ww = track.parentElement.getBoundingClientRect().width;
+  const n = gw > 5 ? Math.max(1, Math.ceil(Math.max(ww, window.innerWidth) / gw)) : 4;
+  const half = unit.repeat(n);
+  track.innerHTML = '<span style="display:inline-flex;align-items:center;">' + half + '</span><span style="display:inline-flex;align-items:center;">' + half + '</span>';
+  const hw = track.firstChild.getBoundingClientRect().width || (gw * n) || 800;
+  void track.offsetWidth;
+  track.style.animation = `tickLoop ${Math.max(8, hw / speed)}s linear infinite`;
+}
+let _rsT; window.addEventListener('resize', () => { clearTimeout(_rsT); _rsT = setTimeout(() => { buildTicker(); buildTeachersTicker(); }, 250); });
 
 const SLIDE_DUR = 8000;
 let curSlide = 0, slideTimer = null;
@@ -2001,7 +2013,7 @@ function specialCheck() {
 drawSwatches(); applyAccent(DATA.accent); drawThemes(); applyTheme();
 
 const SECTIONS = [['schedule','🕐 Zaman çizelgesi paneli (sol)'],['clockbar','⏱ Orta saat ve oturum çubuğu'],['weather','🌤 Hava durumu'],['ann','📋 Duyurular paneli'],['people','👤 Personel şeridi'],['status','👥 Durum etiketleri ve “Kim Nerede?” butonu'],['msg','📣 “Ekrana Mesaj” butonu'],['ticker','📢 Alt kayan yazı'],['brand','Dijital Pano yazısı']];
-function applyHide() { const h = DATA.hide || {}; SECTIONS.forEach(([k]) => document.body.classList.toggle('hide-' + k, !!h[k])); }
+function applyHide() { const h = DATA.hide || {}; SECTIONS.forEach(([k]) => document.body.classList.toggle('hide-' + k, !!h[k])); setTimeout(() => { buildTicker(); buildTeachersTicker(); }, 60); }
 function setSection(k, show) { DATA.hide = DATA.hide || {}; DATA.hide[k] = !show; applyHide(); saveData(DATA); }
 function drawHideBtns() {
   document.getElementById('hideBtns').innerHTML = SECTIONS.map(([k, l]) => `<label style="display:flex;align-items:center;gap:10px;font-size:13px;color:#fff;cursor:pointer;padding:6px 0;"><input type="checkbox" ${(DATA.hide || {})[k] ? '' : 'checked'} onchange="setSection('${k}',this.checked)" style="width:18px;height:18px;accent-color:var(--gold);"> ${l}</label>`).join('');
@@ -2018,7 +2030,9 @@ function inSleep() {
   const n = new Date(), m = n.getHours()*60 + n.getMinutes(), a = toMinutes(f), b = toMinutes(t);
   return a < b ? (m >= a && m < b) : (m >= a || m < b);
 }
-let _idleT; document.addEventListener('mousemove', () => { document.body.classList.remove('idle'); clearTimeout(_idleT); _idleT = setTimeout(() => document.body.classList.add('idle'), 3000); });
+// Hareketsizken imleç ve alt butonlar gizlenir (alt yazı tüm genişliği kullanır); dokununca/fare oynayınca geri gelir
+let _idleT; const _wakeUi = () => { document.body.classList.remove('idle'); clearTimeout(_idleT); _idleT = setTimeout(() => document.body.classList.add('idle'), 5000); };
+['mousemove', 'pointerdown', 'touchstart', 'keydown'].forEach(ev => document.addEventListener(ev, _wakeUi, { passive: true })); _wakeUi();
 function bdayToday(t) { const n = new Date(); return !!(t && t.bday) && t.bday.slice(5) === String(n.getMonth()+1).padStart(2,'0') + '-' + String(n.getDate()).padStart(2,'0'); }
 let _bdShown = false, _chimeMin = '';
 function chime() {
