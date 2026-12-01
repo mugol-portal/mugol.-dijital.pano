@@ -1470,6 +1470,10 @@ function generateSchedule() {
     }
   }
 
+  renderSchedule();
+}
+
+function renderSchedule() {
   const preview = document.getElementById('schPreview');
   if (!preview) return;
   preview.innerHTML = `<table style="width:100%;border-collapse:collapse;margin-top:10px;">
@@ -1659,8 +1663,12 @@ function populateSetup(src) {
   setupSlides = d.slides ? JSON.parse(JSON.stringify(d.slides)) : [];
   renderSetupSlides();
   
-  const defaultBtn = document.querySelector('.block-btn[data-block="standard"]');
-  if (defaultBtn) selectBlock(defaultBtn, 'standard'); else generateSchedule();
+  // Kayıtlı çizelge varsa yeniden üretme: düzenlenmiş saatler korunur
+  if (d.schedule && d.schedule.length) { setupSchedule = JSON.parse(JSON.stringify(d.schedule)); renderSchedule(); }
+  else {
+    const defaultBtn = document.querySelector('.block-btn[data-block="standard"]');
+    if (defaultBtn) selectBlock(defaultBtn, 'standard'); else generateSchedule();
+  }
 }
 
 async function startBoard() {
