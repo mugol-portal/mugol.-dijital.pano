@@ -575,6 +575,9 @@ body.hide-cfg.cfg-peek #cfgHot{display:none}
 @keyframes warnPulse{0%,100%{box-shadow:inset 0 0 0 0 rgba(244,63,94,0)}50%{box-shadow:inset 0 0 70px 8px rgba(244,63,94,.5)}}
 .center-clock-bar.warn .ccb-sess-remain{color:#FB7185;font-weight:800}
 .center-clock-bar.warn .ccb-progress-bar{background:linear-gradient(90deg,#BE123C,#FB7185)!important}
+.yt-swap{position:absolute;top:12px;right:12px;z-index:30;display:none;background:rgba(15,23,42,.85);color:#fff;border:1px solid rgba(251,113,133,.6);border-radius:22px;padding:8px 16px;font-size:13px;font-weight:700;font-family:var(--font-main);cursor:pointer;backdrop-filter:blur(6px);transition:opacity .3s,background .2s}
+.yt-swap:hover{background:#E11D48}
+body.idle .yt-swap{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -2032,7 +2035,72 @@ function ytFail(h) {
   const ok = [...document.querySelectorAll('.slide')].some(sl => { const y = sl.querySelector('.slide-yt'); return !(y && y._fail); });
   if (ok && _activeSlides.length > 1) setTimeout(() => { if (h.closest('.slide').classList.contains('active')) goSlide(curSlide + 1); }, 1500);
 }
+// ── YouTube slaytındayken videoyu değiştir ──
+function updateYtBtn() {
+  const ss = document.getElementById('slideshow'); if (!ss) return;
+  let b = ss.querySelector('.yt-swap');
+  if (!b) { b = document.createElement('button'); b.className = 'yt-swap'; b.textContent = '🔁 Videoyu değiştir'; b.onclick = e => { e.stopPropagation(); openYtSwap(); }; ss.appendChild(b); }
+  const sl = _activeSlides[curSlide]; b.style.display = (sl && sl.type === 'youtube') ? 'block' : 'none';
+}
+function _ytLib() {
+  DATA.ytLib = DATA.ytLib || [];
+  (DATA.slides || []).forEach(x => { if (x.type === 'youtube') { const id = ytId(x.url || ''); if (id && !DATA.ytLib.some(v => v.id === id)) DATA.ytLib.push({ id, title: '' }); } });
+  return DATA.ytLib;
+}
+function closeYtPick() { const o = document.getElementById('ytPick'); if (o) o.remove(); }
+function ytApply(idx, id, title) {
+  const sl = _activeSlides[idx]; if (!sl) return;
+  sl.url = 'https://www.youtube.com/watch?v=' + id;
+  const lib = _ytLib(); const f = lib.find(v => v.id === id);
+  if (f) { if (title && !f.title) f.title = title; } else lib.unshift({ id, title: title || '' });
+  DATA.ytLib = lib.slice(0, 40); saveData(DATA); closeYtPick();
+  const h = document.querySelector('.slide[data-idx="' + idx + '"] .slide-yt');
+  if (!h) { buildSlideshow(); goSlide(idx); }
+  else { if (h._p) { try { h._p.destroy(); } catch(e) {} } h._p = null; h._fail = false; h.dataset.id = id; h.innerHTML = '<div></div>'; ytSync(); }
+  showToast('✓ Video değiştirildi', 'ok');
+}
+function _ytItem(id, title, onPick, onDel) {
+  const d = document.createElement('div');
+  d.style.cssText = 'display:flex;gap:12px;align-items:center;padding:8px;border-radius:10px;cursor:pointer;background:rgba(255,255,255,.04);margin-bottom:6px;';
+  const im = document.createElement('img'); im.src = 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg'; im.style.cssText = 'width:112px;height:63px;object-fit:cover;border-radius:6px;background:#000;flex-shrink:0;';
+  const t = document.createElement('div'); t.style.cssText = 'flex:1;font-size:14px;font-weight:600;line-height:1.3;'; t.textContent = title || ('Video · ' + id);
+  d.append(im, t); d.onclick = onPick;
+  if (onDel) { const x = document.createElement('button'); x.textContent = '✕'; x.title = 'Listeden sil'; x.style.cssText = 'background:none;border:none;color:#FB7185;font-size:16px;cursor:pointer;padding:6px 10px;'; x.onclick = e => { e.stopPropagation(); onDel(); }; d.appendChild(x); }
+  d.onmouseenter = () => d.style.background = 'rgba(255,255,255,.1)'; d.onmouseleave = () => d.style.background = 'rgba(255,255,255,.04)';
+  return { el: d, setTitle: v => { t.textContent = v; } };
+}
+function _ytDecode(x) { const t = document.createElement('textarea'); t.innerHTML = x; return t.value; }
+function openYtSwap() {
+  const idx = curSlide, sl = _activeSlides[idx]; if (!sl || sl.type !== 'youtube') return;
+  closeYtPick();
+  const o = document.createElement('div'); o.id = 'ytPick';
+  o.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:16px;font-family:var(--font-main);';
+  o.onclick = e => { if (e.target === o) closeYtPick(); };
+  const inp = 'flex:1;min-width:0;background:#030812;border:1px solid rgba(255,255,255,.18);border-radius:8px;color:#fff;padding:10px 12px;font-size:15px;font-family:inherit;';
+  const btn = 'background:var(--blue-primary,#3B82F6);color:#fff;border:none;border-radius:8px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;';
+  o.innerHTML = `<div style="background:var(--bg-panel-light,#0F1A33);color:#fff;border:1px solid var(--border-gold,#444);border-radius:16px;width:100%;max-width:640px;max-height:88vh;overflow:auto;padding:18px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><b style="font-size:17px;">🔁 Videoyu Değiştir</b><button id="ytx" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;">✕</button></div>
+    <div style="font-weight:800;font-size:13px;letter-spacing:.5px;margin:0 0 8px;opacity:.8;">KAYITLI VİDEOLAR</div>
+    <div id="ytlib"></div>
+    <div style="font-weight:800;font-size:13px;letter-spacing:.5px;margin:14px 0 8px;opacity:.8;">VEYA BAĞLANTI / VİDEO KODU</div>
+    <div style="display:flex;gap:8px;"><input id="ytl" placeholder="https://youtu.be/…" style="${inp}"><button id="ytlg" style="${btn}">Kullan</button></div></div>`;
+  document.body.appendChild(o);
+  const $ = id => o.querySelector('#' + id);
+  $('ytx').onclick = closeYtPick;
+  // Kayıtlı videolar
+  const lib = _ytLib(), libEl = $('ytlib');
+  if (!lib.length) libEl.innerHTML = '<div style="opacity:.6;font-size:13px;">Henüz kayıtlı video yok. Aşağıdan bir bağlantı girdiğin videolar buraya eklenir.</div>';
+  lib.forEach(v => {
+    const it = _ytItem(v.id, v.title, () => ytApply(idx, v.id, v.title), () => { DATA.ytLib = DATA.ytLib.filter(x => x.id !== v.id); saveData(DATA); it.el.remove(); });
+    libEl.appendChild(it.el);
+    if (!v.title) fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + v.id)).then(r => r.json()).then(j => { if (j && j.title) { v.title = j.title; it.setTitle(j.title); saveData(DATA); } }).catch(() => {});
+  });
+  // Bağlantı / kod
+  const useLink = () => { const v = $('ytl').value.trim(), id = /^[\w-]{11}$/.test(v) ? v : ytId(v); if (!id) { showToast('⚠ Geçerli bir bağlantı ya da video kodu girin', 'err'); return; } ytApply(idx, id, ''); };
+  $('ytlg').onclick = useLink; $('ytl').onkeydown = e => { if (e.key === 'Enter') useLink(); };
+}
 function ytSync() {
+  updateYtBtn();
   document.querySelectorAll('.slide-yt').forEach(h => {
     const on = h.closest('.slide').classList.contains('active');
     if (on && h._fail) { ytFail(h); return; }
