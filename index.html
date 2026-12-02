@@ -544,6 +544,24 @@ body.style-mode [data-box]:hover{outline:3px dashed #F472B6;outline-offset:-3px}
 body.style-mode .editable:hover::after{display:none}
 .foot-btn.btn-style{background:rgba(219,39,119,.3);border:1px solid rgba(219,39,119,.5)}
 body.style-mode .foot-btn.btn-style{background:#DB2777}
+
+/* ── Ayarlar tuşu + açılır menü (sağ alt) ── */
+.foot-data-btns{position:relative}
+.foot-btn.cfg-toggle{background:rgba(59,130,246,.3);border:1px solid rgba(59,130,246,.45)}
+.foot-btn.cfg-toggle:hover{background:var(--blue-primary)}
+#cfgPanel{display:none;position:absolute;right:8px;bottom:calc(100% + 10px);width:230px;background:var(--bg-panel-light);border:1px solid var(--border-gold);border-radius:12px;padding:10px;flex-direction:column;gap:6px;box-shadow:0 20px 50px rgba(0,0,0,.7);z-index:100}
+body.cfg-open #cfgPanel{display:flex}
+#cfgPanel .foot-btn{height:36px;width:100%;text-align:left;padding:0 14px;font-size:12px}
+#cfgHot{display:none;position:fixed;right:0;bottom:0;width:140px;height:46px;z-index:60;cursor:pointer}
+body.hide-cfg #cfgHot{display:block}
+body.hide-cfg .foot-data-btns{display:none!important}
+body.hide-cfg.cfg-peek .foot-data-btns{display:flex!important}
+body.hide-cfg.cfg-peek #cfgHot{display:none}
+.hide-ticker .foot-brand{margin-left:auto}
+.ap-head{font-weight:800;margin-bottom:4px}
+.ap-list{list-style:none;margin:0;padding:0}
+.ap-list li{position:relative;padding-left:16px;margin:4px 0}
+.ap-list li::before{content:'•';position:absolute;left:2px;color:var(--gold);font-weight:900}
 </style>
 </head>
 <body>
@@ -759,7 +777,7 @@ body.style-mode .foot-btn.btn-style{background:#DB2777}
       <div class="sc-title"><span>📢</span> Duyurular ve Alt Kayan Yazı</div>
       
       <div class="sf">
-        <label>Sağ Panel Duyuruları (Her satıra bir duyuru)</label>
+        <label>Sağ Panel Duyuruları (her satıra bir duyuru · madde için satırı “- ” ile başlatın)</label>
         <textarea id="s_announcements" rows="4" placeholder="Örn: Toplantı saat 14:00'da başlayacak, Lütfen bölümünüzü kontrol edin..."></textarea>
       </div>
 
@@ -872,17 +890,22 @@ body.style-mode .foot-btn.btn-style{background:#DB2777}
 <div class="footer">
   <div class="tick-lbl">📢 DUYURU</div>
   <div class="tick-wrap"><div class="tick-track" id="tickerTrack"></div></div>
-  <div class="foot-data-btns">
-    <button class="foot-btn fs-btn" id="fsBtn" onclick="toggleFullscreen()">⛶ Tam Ekran</button>
-    <button class="foot-btn btn-status" onclick="openStatusModal()">👥 Kim Nerede?</button>
-    <button class="foot-btn" onclick="cycleTheme()">🎨 Tema</button>
-    <button class="foot-btn" onclick="openSectionsModal()">👁 Bölümler</button>
-    <button class="foot-btn" id="soundBtn" onclick="toggleSound()">🔊 Ses Açık</button>
-    <button class="foot-btn btn-style" onclick="toggleStyleMode()">🖌 Kutu Stili</button>
-    <button class="foot-btn btn-msg" style="background:rgba(244,63,94,.3);border:1px solid rgba(244,63,94,.5)" onclick="openAlertModal()">📣 Ekrana Mesaj</button>
-    <button class="foot-btn edit-btn" onclick="openSetupEdit()">⚙ Sistemi Düzenle</button>
-  </div>
   <div class="foot-brand"><div class="foot-dot"></div><span>Dijital Pano</span></div>
+  <div class="foot-data-btns">
+    <button class="foot-btn cfg-toggle" id="cfgBtn" onclick="toggleCfg()">⚙ Ayarlar</button>
+    <div id="cfgPanel">
+      <button class="foot-btn fs-btn" id="fsBtn" onclick="toggleFullscreen()">⛶ Tam Ekran</button>
+      <button class="foot-btn btn-status" onclick="openStatusModal()">👥 Kim Nerede?</button>
+      <button class="foot-btn" data-keep="1" onclick="cycleTheme()">🎨 Tema</button>
+      <button class="foot-btn" onclick="openSectionsModal()">👁 Bölümler</button>
+      <button class="foot-btn" data-keep="1" id="soundBtn" onclick="toggleSound()">🔊 Ses Açık</button>
+      <button class="foot-btn btn-style" onclick="toggleStyleMode()">🖌 Kutu Stili</button>
+      <button class="foot-btn btn-msg" style="background:rgba(244,63,94,.3);border:1px solid rgba(244,63,94,.5)" onclick="openAlertModal()">📣 Ekrana Mesaj</button>
+      <button class="foot-btn edit-btn" onclick="openSetupEdit()">⚙ Sistemi Düzenle</button>
+      <button class="foot-btn" onclick="hideCfgBtn()">🙈 Bu tuşu gizle</button>
+    </div>
+  </div>
+  <div id="cfgHot" onclick="peekCfg()" title="Ayarlar"></div>
 </div>
 
 <div id="sleepOverlay" onclick="_wake=Date.now()+600000"><div class="sl-t" id="slT">--:--</div><div class="sl-h">UYKU MODU · uyandırmak için tıklayın</div></div>
@@ -1051,6 +1074,31 @@ function buildSlideshow() {
 }
 
 
+// ── Duyurular: madde madde yazım ──
+const _ANN_MK = /^\s*[-•*]\s+/;
+function annLines(t) { return String(t || '').split('\n').map(l => l.trim()).filter(Boolean); }
+function annIsHeading(L) { return L.length > 1 && !_ANN_MK.test(L[0]) && L.slice(1).every(l => _ANN_MK.test(l)); }
+function annKey(t) { return annLines(t).map(l => l.replace(_ANN_MK, '')).join('\n'); }
+function fmtAnn(t) {
+  const L = annLines(t); if (L.length <= 1) return escHtml((L[0] || '').replace(_ANN_MK, ''));
+  const head = annIsHeading(L) ? `<div class="ap-head">${escHtml(L.shift())}</div>` : '';
+  return head + '<ul class="ap-list">' + L.map(l => `<li>${escHtml(l.replace(_ANN_MK, ''))}</li>`).join('') + '</ul>';
+}
+// Kurulum kutusu: her satır bir duyuru; "- " ile başlayan satırlar önceki duyuruya madde olur
+function annToSetup(list) {
+  return (list || []).map(a => { const L = annLines(a.text);
+    if (L.length <= 1 || annIsHeading(L)) return L.join('\n');
+    return L.map(l => _ANN_MK.test(l) ? l : '- ' + l).join('\n'); }).join('\n');
+}
+function annFromSetup(raw, old) {
+  const groups = [];
+  annLines(raw).forEach(l => { if (_ANN_MK.test(l) && groups.length) groups[groups.length - 1].push(l); else groups.push([l]); });
+  const used = new Set(), today = new Date().toLocaleDateString('tr-TR');
+  return groups.map(g => { const text = g.join('\n'), k = annKey(text);
+    const i = (old || []).findIndex((a, n) => !used.has(n) && annKey(a.text) === k);
+    if (i >= 0) { used.add(i); return { ...old[i], text }; }
+    return { type:'ti', typeLabel:'📢 Duyuru', text, date: today }; });
+}
 function buildAnnouncements() {
   const scroll = document.getElementById('apScroll');
   const items = DATA.announcements || [];
@@ -1061,7 +1109,7 @@ function buildAnnouncements() {
     return;
   }
   
-  const html = items.map((a,i) => `<div class="ap-item ${a.type}" data-edit="ann-${i}"><div class="ap-type">${a.typeLabel}</div><div class="ap-text">${a.text}</div><div class="ap-date">${a.date}</div></div>`).join('');
+  const html = items.map((a,i) => `<div class="ap-item ${a.type}" data-edit="ann-${i}"><div class="ap-type">${a.typeLabel}</div><div class="ap-text">${fmtAnn(a.text)}</div><div class="ap-date">${a.date}</div></div>`).join('');
   scroll.innerHTML = html + html; 
   setTimeout(() => scroll.classList.add('animating'), 100);
 }
@@ -1287,7 +1335,7 @@ function openModal(title, fields, onSave) {
   flds.innerHTML = fields.map(f => `
     <div class="edit-field">
       <label>${f.label}</label>
-      ${f.type === 'textarea' ? `<textarea id="ef_${f.key}" rows="3">${f.value||''}</textarea>`
+      ${f.type === 'textarea' ? `<textarea id="ef_${f.key}" rows="${f.rows||(f.key==='text'?6:3)}">${String(f.value||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}</textarea>`
         : f.type === 'select' ? `<select id="ef_${f.key}">${f.options.map(o=>`<option value="${o.v}"${o.v===f.value?'selected':''}>${o.l}</option>`).join('')}</select>`
         : `<input type="${f.type||'text'}" id="ef_${f.key}" value="${f.value||''}" ${f.attrs||''}>`
       }
@@ -1352,7 +1400,7 @@ function attachEditable() {
       openModal('Duyuru Düzenle', [
         { key:'typeLabel', label:'Kategori Etiketi', value: a.typeLabel },
         { key:'type', label:'Renk Türü', type:'select', value: a.type, options:[{v:'ti',l:'Mavi — Bilgi'},{v:'tw',l:'Altın — Önemli'},{v:'ts',l:'Yeşil — Başarı'},{v:'te',l:'Mor — Etkinlik'}] },
-        { key:'text', label:'Duyuru Metni', value: a.text },
+        { key:'text', label:'Duyuru Metni (her satır bir madde)', type:'textarea', value: a.text },
         { key:'date', label:'Tarih', value: a.date },
       ], () => {
         DATA.announcements[i] = { type: getFieldVal('type'), typeLabel: getFieldVal('typeLabel') || a.typeLabel, text: getFieldVal('text') || a.text, date: getFieldVal('date') || a.date };
@@ -1366,7 +1414,7 @@ function attachEditable() {
     openModal('Yeni Duyuru Ekle', [
       { key:'typeLabel', label:'Kategori Etiketi', value: '📢 Duyuru' },
       { key:'type', label:'Renk Türü', type:'select', value: 'ti', options:[{v:'ti',l:'Mavi — Bilgi'},{v:'tw',l:'Altın — Önemli'},{v:'ts',l:'Yeşil — Başarı'},{v:'te',l:'Mor — Etkinlik'}] },
-      { key:'text', label:'Duyuru Metni', value: '' },
+      { key:'text', label:'Duyuru Metni (her satır bir madde)', type:'textarea', value: '' },
       { key:'date', label:'Tarih', value: new Date().toLocaleDateString('tr-TR') },
     ], () => {
       const text = getFieldVal('text');
@@ -1689,7 +1737,7 @@ function populateSetup(src) {
   document.getElementById('s_breakLabel').value      = d.breakLabel    || '';
   document.getElementById('s_dutyTickerTitle').value = d.dutyTickerTitle || '';
   document.getElementById('s_staffColLabel').value   = d.staffColLabel  || '';
-  document.getElementById('s_announcements').value = (d.announcements||[]).map(a=>a.text).join('\n');
+  document.getElementById('s_announcements').value = annToSetup(d.announcements);
   document.getElementById('s_ticker').value = (d.ticker||[]).join('\n');
   document.getElementById('s_sleepFrom').value = d.sleepFrom || ''; document.getElementById('s_sleepTo').value = d.sleepTo || '';
   document.getElementById('s_voice').checked = !!d.voice; document.getElementById('s_chime').checked = !!d.chime; document.getElementById('s_special').checked = d.special !== false;
@@ -1755,9 +1803,7 @@ async function startBoard() {
   if (!setupSchedule.length) generateSchedule();
   DATA.schedule = setupSchedule;
 
-  const annLines = document.getElementById('s_announcements').value.split('\n').map(l=>l.trim()).filter(Boolean);
-  if (annLines.length) { DATA.announcements = annLines.map(text => ({ type:'ti', typeLabel:'📢 Duyuru', text, date:new Date().toLocaleDateString('tr-TR') })); }
-  else { DATA.announcements = []; }
+  DATA.announcements = annFromSetup(document.getElementById('s_announcements').value, DATA.announcements);
 
   const tickLines = document.getElementById('s_ticker').value.split('\n').map(l=>l.trim()).filter(Boolean);
   DATA.ticker = tickLines;
@@ -2040,7 +2086,7 @@ function specialCheck() {
 drawSwatches(); applyAccent(DATA.accent); drawThemes(); applyTheme();
 
 const SECTIONS = [['schedule','🕐 Zaman çizelgesi paneli (sol)'],['clockbar','⏱ Orta saat ve oturum çubuğu'],['weather','🌤 Hava durumu'],['ann','📋 Duyurular paneli'],['people','👤 Personel şeridi'],['status','👥 Durum etiketleri ve “Kim Nerede?” butonu'],['msg','📣 “Ekrana Mesaj” butonu'],['ticker','📢 Alt kayan yazı'],['brand','Dijital Pano yazısı']];
-function applyHide() { const h = DATA.hide || {}; SECTIONS.forEach(([k]) => document.body.classList.toggle('hide-' + k, !!h[k])); setTimeout(() => { buildTicker(); buildTeachersTicker(); }, 60); }
+function applyHide() { document.body.classList.toggle('hide-cfg', !!DATA.cfgHidden); const h = DATA.hide || {}; SECTIONS.forEach(([k]) => document.body.classList.toggle('hide-' + k, !!h[k])); setTimeout(() => { buildTicker(); buildTeachersTicker(); }, 60); }
 function setSection(k, show) { DATA.hide = DATA.hide || {}; DATA.hide[k] = !show; applyHide(); saveData(DATA); }
 function drawHideBtns() {
   document.getElementById('hideBtns').innerHTML = SECTIONS.map(([k, l]) => `<label style="display:flex;align-items:center;gap:10px;font-size:13px;color:#fff;cursor:pointer;padding:6px 0;"><input type="checkbox" ${(DATA.hide || {})[k] ? '' : 'checked'} onchange="setSection('${k}',this.checked)" style="width:18px;height:18px;accent-color:var(--gold);"> ${l}</label>`).join('');
@@ -2131,7 +2177,25 @@ function inSleep() {
   return a < b ? (m >= a && m < b) : (m >= a || m < b);
 }
 // Hareketsizken imleç ve alt butonlar gizlenir (alt yazı tüm genişliği kullanır); dokununca/fare oynayınca geri gelir
-let _idleT; const _wakeUi = () => { document.body.classList.remove('idle'); clearTimeout(_idleT); _idleT = setTimeout(() => document.body.classList.add('idle'), 5000); };
+
+// ── Ayarlar menüsü ──
+function toggleCfg() { document.body.classList.toggle('cfg-open'); }
+function hideCfgBtn() {
+  DATA.cfgHidden = true; saveData(DATA); document.body.classList.remove('cfg-open', 'cfg-peek');
+  document.body.classList.add('hide-cfg'); showToast('🙈 Ayarlar tuşu gizlendi · geri getirmek için sağ alt köşeye dokunun', 'ok');
+}
+let _peekT;
+function peekCfg() {
+  document.body.classList.add('cfg-peek'); document.body.classList.remove('idle'); clearTimeout(_peekT);
+  _peekT = setTimeout(() => { if (!document.body.classList.contains('cfg-open')) document.body.classList.remove('cfg-peek'); }, 8000);
+  DATA.cfgHidden = false; saveData(DATA); document.body.classList.remove('hide-cfg');
+}
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (!t.closest('.foot-data-btns')) { document.body.classList.remove('cfg-open'); return; }
+  const b = t.closest('#cfgPanel .foot-btn'); if (b && !b.dataset.keep) document.body.classList.remove('cfg-open');
+});
+let _idleT; const _wakeUi = () => { document.body.classList.remove('idle'); clearTimeout(_idleT); _idleT = setTimeout(() => { document.body.classList.remove('cfg-open'); document.body.classList.add('idle'); }, 5000); };
 ['mousemove', 'pointerdown', 'touchstart', 'keydown'].forEach(ev => document.addEventListener(ev, _wakeUi, { passive: true })); _wakeUi();
 function bdayToday(t) { const n = new Date(); return !!(t && t.bday) && t.bday.slice(5) === String(n.getMonth()+1).padStart(2,'0') + '-' + String(n.getDate()).padStart(2,'0'); }
 let _bdShown = false, _chimeMin = '';
@@ -2169,7 +2233,7 @@ function collectSetup(D) {
   D.teachers = setupTeachers.filter(t => t.name.trim()).map(t => ({ ...t, name: t.name.trim(), floor: (t.floor || '').trim() }));
   D.slides = setupSlides.filter(x => x.type === 'countdown' ? x.target : x.type === 'text' ? ((x.title || '').trim() || (x.body || '').trim()) : (x.url || '').trim());
   syncScheduleFromDom(); if (setupSchedule.length) D.schedule = JSON.parse(JSON.stringify(setupSchedule));
-  D.announcements = g('s_announcements').value.split('\n').map(l => l.trim()).filter(Boolean).map(text => ({ type:'ti', typeLabel:'📢 Duyuru', text, date:new Date().toLocaleDateString('tr-TR') }));
+  D.announcements = annFromSetup(g('s_announcements').value, DATA.announcements);
   const wc = v('s_wCity'); if (wc) D.weather = { ...(D.weather || {}), city: wc };
   D.ticker = g('s_ticker').value.split('\n').map(l => l.trim()).filter(Boolean);
 }
