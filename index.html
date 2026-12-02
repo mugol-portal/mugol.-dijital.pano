@@ -532,6 +532,18 @@ body[data-theme=light] .tick-lbl,body[data-theme=light] .duty-ticker-lbl{color:#
 .hide-status .btn-status,.hide-status .st-chip,.hide-msg .btn-msg,.hide-ticker .tick-lbl,.hide-ticker .tick-wrap{display:none!important}
 .hide-weather.hide-ann .right-panel{display:none}
 .hide-ticker .foot-data-btns{margin-left:auto}
+
+/* ── Kutu stili modu (renk / boyut) ── */
+.edit-field input[type=color]{height:46px;padding:4px;cursor:pointer}
+.edit-field input[type=range]{padding:0;height:28px;accent-color:var(--gold);cursor:pointer}
+#styleBanner{display:none;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99990;background:#DB2777;color:#fff;font-size:13px;font-weight:700;padding:10px 14px 10px 20px;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.6);align-items:center;gap:14px;white-space:nowrap}
+#styleBanner button{background:#fff;color:#DB2777;border:none;border-radius:20px;padding:6px 14px;font-weight:800;font-size:12px;cursor:pointer;font-family:var(--font-main)}
+body.style-mode #styleBanner{display:flex}
+body.style-mode [data-box]{cursor:pointer}
+body.style-mode [data-box]:hover{outline:3px dashed #F472B6;outline-offset:-3px}
+body.style-mode .editable:hover::after{display:none}
+.foot-btn.btn-style{background:rgba(219,39,119,.3);border:1px solid rgba(219,39,119,.5)}
+body.style-mode .foot-btn.btn-style{background:#DB2777}
 </style>
 </head>
 <body>
@@ -865,6 +877,8 @@ body[data-theme=light] .tick-lbl,body[data-theme=light] .duty-ticker-lbl{color:#
     <button class="foot-btn btn-status" onclick="openStatusModal()">👥 Kim Nerede?</button>
     <button class="foot-btn" onclick="cycleTheme()">🎨 Tema</button>
     <button class="foot-btn" onclick="openSectionsModal()">👁 Bölümler</button>
+    <button class="foot-btn" id="soundBtn" onclick="toggleSound()">🔊 Ses Açık</button>
+    <button class="foot-btn btn-style" onclick="toggleStyleMode()">🖌 Kutu Stili</button>
     <button class="foot-btn btn-msg" style="background:rgba(244,63,94,.3);border:1px solid rgba(244,63,94,.5)" onclick="openAlertModal()">📣 Ekrana Mesaj</button>
     <button class="foot-btn edit-btn" onclick="openSetupEdit()">⚙ Sistemi Düzenle</button>
   </div>
@@ -873,6 +887,7 @@ body[data-theme=light] .tick-lbl,body[data-theme=light] .duty-ticker-lbl{color:#
 
 <div id="sleepOverlay" onclick="_wake=Date.now()+600000"><div class="sl-t" id="slT">--:--</div><div class="sl-h">UYKU MODU · uyandırmak için tıklayın</div></div>
 <div class="pano-toast" id="panoToast"></div>
+<div id="styleBanner">🖌 Renk / boyut için bir kutuya dokunun <button onclick="toggleStyleMode()">Bitti</button></div>
 </div><!-- /boardWrap -->
 
 <script>
@@ -1012,7 +1027,7 @@ function buildSlideshow() {
     } 
     else if (s.type === 'video') {
       bgClass = 'bg-media';
-      inner = `<video class="slide-media slide-video" muted loop playsinline preload="auto" style="background:#000;"><source src="${s.url}"></video>`;
+      inner = `<video class="slide-media slide-video" loop playsinline preload="auto" style="background:#000;"><source src="${s.url}"></video>`;
     } 
     else if (s.type === 'youtube') {
       bgClass = 'bg-media';
@@ -1105,12 +1120,26 @@ let _autoplayUnlocked = false;
 function unlockAutoplay() {
   if (_autoplayUnlocked) return;
   _autoplayUnlocked = true;
-  document.querySelectorAll('.slide-video').forEach(v => {
-    v.play().catch(() => {});
-  });
+  document.querySelectorAll('.slide-video').forEach(v => { if (v.closest('.slide').classList.contains('active')) playVid(v); });
 }
-document.addEventListener('click', unlockAutoplay, { once: true });
-document.addEventListener('keydown', unlockAutoplay, { once: true });
+// ── Ses: videolar sesli açılır; tarayıcı engellerse sessiz başlar, ilk dokunuşta ses açılır ──
+let _userActed = false;
+const soundOn = () => DATA.sound !== false;
+function playVid(v) {
+  v.muted = !(soundOn() && _userActed);
+  const r = v.play(); if (r && r.catch) r.catch(() => { v.muted = true; v.play().catch(() => {}); });
+}
+function applySound() {
+  const on = soundOn() && _userActed;
+  document.querySelectorAll('.slide.active .slide-video').forEach(v => { v.muted = !on; if (v.paused) v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); });
+  document.querySelectorAll('.slide-yt').forEach(h => { if (h._p && h._p.unMute) { try { if (on) { h._p.unMute(); h._p.setVolume(100); } else h._p.mute(); } catch(e) {} } });
+  const b = document.getElementById('soundBtn'); if (b) b.textContent = soundOn() ? '🔊 Ses Açık' : '🔇 Ses Kapalı';
+}
+function toggleSound() {
+  DATA.sound = !soundOn(); _userActed = true; saveData(DATA); applySound();
+  showToast(DATA.sound ? '🔊 Slayt sesi açık' : '🔇 Slayt sesi kapalı', 'ok');
+}
+['pointerdown', 'click', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, () => { if (_userActed) return; _userActed = true; unlockAutoplay(); applySound(); }, { passive: true, capture: true }));
 
 function initSlideshow() {
   curSlide = 0;
@@ -1121,7 +1150,7 @@ function initSlideshow() {
   const firstVid = slides[0] && slides[0].querySelector('video');
   if (firstVid) {
     firstVid.load();
-    firstVid.play().catch(() => {});
+    playVid(firstVid);
   }
 
   startSlideProg();
@@ -1155,9 +1184,7 @@ function goSlide(n) {
   const newVid = slides[curSlide].querySelector('video');
   if (newVid) {
     newVid.load();
-    newVid.play().catch(() => {
-      // Autoplay engellendiyse kullanıcı etkileşimi bekleniyor; sessizce geç
-    });
+    playVid(newVid);
   }
 
   startSlideProg(); scheduleNext();
@@ -1262,7 +1289,7 @@ function openModal(title, fields, onSave) {
       <label>${f.label}</label>
       ${f.type === 'textarea' ? `<textarea id="ef_${f.key}" rows="3">${f.value||''}</textarea>`
         : f.type === 'select' ? `<select id="ef_${f.key}">${f.options.map(o=>`<option value="${o.v}"${o.v===f.value?'selected':''}>${o.l}</option>`).join('')}</select>`
-        : `<input type="${f.type||'text'}" id="ef_${f.key}" value="${f.value||''}">`
+        : `<input type="${f.type||'text'}" id="ef_${f.key}" value="${f.value||''}" ${f.attrs||''}>`
       }
     </div>`).join('');
   onSaveFn = onSave;
@@ -1939,8 +1966,8 @@ function ytSync() {
         if (h._p || h._fail || !h.closest('.slide').classList.contains('active')) return;
         h.innerHTML = '<div></div>';
         h._p = new YT.Player(h.firstChild, { videoId: h.dataset.id, width: '100%', height: '100%', host: 'https://www.youtube-nocookie.com',
-          playerVars: { autoplay: 1, mute: 1, controls: 0, loop: 1, playlist: h.dataset.id, rel: 0, modestbranding: 1, playsinline: 1 },
-          events: { onReady: e => { e.target.mute(); e.target.playVideo(); }, onError: () => ytFail(h) } });
+          playerVars: { autoplay: 1, mute: (soundOn() && _userActed) ? 0 : 1, controls: 0, loop: 1, playlist: h.dataset.id, rel: 0, modestbranding: 1, playsinline: 1 },
+          events: { onReady: e => { if (soundOn() && _userActed) { e.target.unMute(); e.target.setVolume(100); } else e.target.mute(); e.target.playVideo(); }, onError: () => ytFail(h) } });
       });
     } else if (!on && h._p) { try { h._p.destroy(); } catch(e) {} h._p = null; h.innerHTML = '<div></div>'; }
   });
@@ -2025,6 +2052,79 @@ function openSectionsModal() {
 }
 drawHideBtns(); applyHide();
 let _wake = 0;
+// ══ Kutu stili: her kutu için ayrı renk ve boyut ══
+const BOXES = {
+  header:   { n:'Üst başlık',            hit:'.header',            col:'#0D1630', size:{ l:'Yükseklik',        m:56,  M:160, d:80,  g:e=>e.offsetHeight } },
+  schedule: { n:'Zaman çizelgesi (sol)', hit:'.left-panel',        col:'#F43F5E', size:{ l:'Genişlik',         m:180, M:520, d:280, g:e=>e.offsetWidth } },
+  clockbar: { n:'Orta saat çubuğu',      hit:'.center-clock-bar',  col:'#0B1226', size:{ l:'Yükseklik',        m:70,  M:260, d:120, g:e=>e.offsetHeight } },
+  weather:  { n:'Hava durumu',           hit:'.weather-box',       col:'#0D1F4E', size:{ l:'Yükseklik',        m:110, M:420, d:150, g:e=>e.offsetHeight } },
+  ann:      { n:'Duyurular (sağ panel)', hit:'.ap',                col:'#1E3A8A', size:{ l:'Sağ panel genişliği', m:200, M:520, d:300, g:()=>document.querySelector('.right-panel').offsetWidth } },
+  people:   { n:'Personel şeridi',       hit:'.duty-ticker',       col:'#1E3A8A', size:{ l:'Yükseklik',        m:28,  M:90,  d:38,  g:e=>e.offsetHeight } },
+  footer:   { n:'Alt kayan yazı çubuğu', hit:'.footer',            col:'#F43F5E', size:{ l:'Yükseklik',        m:36,  M:90,  d:46,  g:e=>e.offsetHeight } }
+};
+Object.entries(BOXES).forEach(([k, b]) => { const el = document.querySelector(b.hit); if (el) el.dataset.box = k; });
+const _bxStyle = document.createElement('style'); _bxStyle.id = 'boxStyle'; document.head.appendChild(_bxStyle);
+function _rgb(c) { const n = parseInt(c.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; }
+function _isLight(c) { const [r, g, b] = _rgb(c); return (0.299*r + 0.587*g + 0.114*b) / 255 > 0.62; }
+function _solid(sel, c) { return `${sel}{background:${c}!important}` + (_isLight(c) ? `${sel},${sel} *{color:#0F172A!important;text-shadow:none!important}` : ''); }
+function _tint(sel, c) { const [r, g, b] = _rgb(c); return `${sel}{background:linear-gradient(rgba(${r},${g},${b},.24),rgba(${r},${g},${b},.24)),var(--bg-panel)!important}`; }
+const BOX_COLOR_CSS = {
+  header:   c => _solid('.header', c),
+  schedule: c => _solid('.left-panel .ph', c) + _tint('.left-panel', c),
+  clockbar: c => _solid('.center-clock-bar', c),
+  weather:  c => _solid('.weather-box', c),
+  ann:      c => _solid('.ap-hdr', c) + _tint('.ap', c),
+  people:   c => _solid('.duty-ticker-lbl', c) + _tint('.duty-ticker-wrap', c),
+  footer:   c => _solid('.tick-lbl', c) + _tint('.tick-wrap', c) + _tint('.foot-data-btns', c) + _tint('.foot-brand', c)
+};
+const BOX_SIZE_CSS = {
+  header:   v => `.header{height:${v}px!important}`,
+  schedule: v => `.left-panel{width:${v}px!important}`,
+  clockbar: v => `.center-clock-bar{height:${v}px!important}`,
+  weather:  v => `.weather-box{height:${v}px!important;flex-shrink:0}`,
+  ann:      v => `.right-panel{width:${v}px!important}`,
+  people:   v => `.duty-ticker{height:${v}px!important}`,
+  footer:   v => `.footer{height:${v}px!important}`
+};
+function applyBoxes() {
+  const bx = DATA.boxes || {}; let css = '';
+  Object.keys(BOXES).forEach(k => { const o = bx[k]; if (!o) return;
+    if (o.color && /^#[0-9a-f]{6}$/i.test(o.color)) css += BOX_COLOR_CSS[k](o.color) + '\n';
+    if (o.size) css += BOX_SIZE_CSS[k](Math.round(o.size)) + '\n'; });
+  _bxStyle.textContent = css;
+  setTimeout(() => { try { buildTicker(); buildTeachersTicker(); } catch(e) {} }, 60);
+}
+function toggleStyleMode() {
+  const on = document.body.classList.toggle('style-mode');
+  if (on) showToast('🖌 Kutuya dokunun: renk ve boyutu ayarlayın', 'ok');
+}
+function openBoxStyle(k) {
+  const b = BOXES[k], cur = (DATA.boxes || {})[k] || {}, el = document.querySelector(b.hit), sz = b.size;
+  let m0 = el ? sz.g(el) : 0; if (!m0) m0 = sz.d;
+  const initSz = Math.min(sz.M, Math.max(sz.m, Math.round(cur.size || m0))), initCol = cur.color || b.col;
+  openModal('🖌 ' + b.n, [
+    { key:'bx_color', label:'Kutu rengi', type:'color', value: initCol },
+    { key:'bx_size', label: sz.l + ': <span id="bxv">' + initSz + '</span> px', type:'range', value: initSz, attrs:`min="${sz.m}" max="${sz.M}" step="2" oninput="document.getElementById('bxv').textContent=this.value"` },
+    { key:'bx_reset', label:'Varsayılan renk ve boyuta dön', type:'select', value:'0', options:[{v:'0',l:'Hayır, ayarlarım kalsın'},{v:'1',l:'Evet, sıfırla'}] }
+  ], () => {
+    const col = getFieldVal('bx_color'), size = +getFieldVal('bx_size'), rst = getFieldVal('bx_reset') === '1';
+    DATA.boxes = DATA.boxes || {};
+    if (rst) delete DATA.boxes[k];
+    else { const o = DATA.boxes[k] || {};
+      if (col.toLowerCase() !== initCol.toLowerCase() || o.color) o.color = col;
+      if (Math.abs(size - initSz) > 0.5 || o.size) o.size = size;
+      if (o.color || o.size) DATA.boxes[k] = o; else delete DATA.boxes[k]; }
+    saveData(DATA); applyBoxes(); closeModal();
+  });
+}
+document.addEventListener('click', e => {
+  if (!document.body.classList.contains('style-mode')) return;
+  if (e.target.closest('.foot-data-btns, #editModal, #styleBanner')) return;
+  const el = e.target.closest('[data-box]'); if (!el) return;
+  e.preventDefault(); e.stopPropagation(); openBoxStyle(el.dataset.box);
+}, true);
+applyBoxes(); applySound();
+
 function inSleep() {
   const f = DATA.sleepFrom, t = DATA.sleepTo; if (!f || !t || Date.now() < _wake || (DATA.alert && DATA.alert.text)) return false;
   const n = new Date(), m = n.getHours()*60 + n.getMinutes(), a = toMinutes(f), b = toMinutes(t);
@@ -2081,7 +2181,7 @@ function backupData() {
 }
 function restoreData(inp) {
   const f = inp.files[0]; if (!f) return; const r = new FileReader();
-  r.onload = () => { try { const d = JSON.parse(r.result); if (!d || typeof d !== 'object') throw 0; DATA = mergeData(d, DEFAULTS); saveData(DATA); populateSetup(DATA); drawHideBtns(); applyHide(); applyAccent(DATA.accent); showToast('✓ Yedek yüklendi', 'ok'); } catch(e) { showToast('✗ Geçersiz yedek dosyası', 'err'); } inp.value = ''; };
+  r.onload = () => { try { const d = JSON.parse(r.result); if (!d || typeof d !== 'object') throw 0; DATA = mergeData(d, DEFAULTS); saveData(DATA); populateSetup(DATA); drawHideBtns(); applyHide(); applyBoxes(); applyAccent(DATA.accent); showToast('✓ Yedek yüklendi', 'ok'); } catch(e) { showToast('✗ Geçersiz yedek dosyası', 'err'); } inp.value = ''; };
   r.readAsText(f);
 }
 let _sig = '';
@@ -2100,7 +2200,7 @@ setInterval(tickExtras, 1000);
 
 // Aynı tarayıcıdaki başka bir sekme "kumanda" olarak kullanılabilir
 window.addEventListener('storage', e => {
-  if (e.key === STORAGE_KEY) setTimeout(() => { applyTheme(); applyAccent(DATA.accent); applyHide(); drawThemes(); }, 0);
+  if (e.key === STORAGE_KEY) setTimeout(() => { applyTheme(); applyAccent(DATA.accent); applyHide(); applyBoxes(); drawThemes(); }, 0);
   if (e.key !== STORAGE_KEY || !e.newValue) return;
   try { Object.assign(DATA, mergeData(JSON.parse(e.newValue), DEFAULTS)); render(); showAlert(); } catch(err) {}
 });
@@ -2126,7 +2226,7 @@ document.getElementById('presetBtns').innerHTML = Object.entries(PRESETS).map(([
   `<div class="block-btn" onclick="applyPreset('${k}')"><span class="bb-icon">${p.i}</span><span class="bb-label">${p.n}</span></div>`).join('');
 
 const _saved = loadData();
-if (_saved) Object.assign(DATA, mergeData(_saved, DEFAULTS));
+if (_saved) { Object.assign(DATA, mergeData(_saved, DEFAULTS)); applyBoxes(); }
 populateSetup(DATA);
 if (_saved) {
   document.getElementById('setupScreen').classList.add('hidden');
