@@ -562,6 +562,10 @@ body.hide-cfg.cfg-peek #cfgHot{display:none}
 .ap-list{list-style:none;margin:0;padding:0}
 .ap-list li{position:relative;padding-left:16px;margin:4px 0}
 .ap-list li::before{content:'•';position:absolute;left:2px;color:var(--gold);font-weight:900}
+.center-clock-bar.warn{animation:warnPulse 1.3s ease-in-out infinite}
+@keyframes warnPulse{0%,100%{box-shadow:inset 0 0 0 0 rgba(244,63,94,0)}50%{box-shadow:inset 0 0 70px 8px rgba(244,63,94,.5)}}
+.center-clock-bar.warn .ccb-sess-remain{color:#FB7185;font-weight:800}
+.center-clock-bar.warn .ccb-progress-bar{background:linear-gradient(90deg,#BE123C,#FB7185)!important}
 </style>
 </head>
 <body>
@@ -608,6 +612,8 @@ body.hide-cfg.cfg-peek #cfgHot{display:none}
       <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:#fff;font-weight:700;"><input type="checkbox" id="s_voice" style="width:18px;height:18px;accent-color:var(--gold);"> Çağrı ve acil mesajları sesli oku</label>
       <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:#fff;font-weight:700;margin-top:12px;"><input type="checkbox" id="s_chime" style="width:18px;height:18px;accent-color:var(--gold);"> Program saatlerinde zil sesi çal</label>
       <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:#fff;font-weight:700;margin-top:12px;"><input type="checkbox" id="s_special" style="width:18px;height:18px;accent-color:var(--gold);"> Resmî bayram ve anma günlerinde otomatik mesaj göster</label>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:#fff;font-weight:700;margin-top:12px;">⚠ Bitmeden uyar: son <input type="number" id="s_warnMin" min="0" max="30" style="width:70px;background:#030812;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:#fff;padding:6px 8px;font-size:14px;"> dakikada saat çubuğu kırmızı yanıp sönsün <span style="font-size:12px;color:var(--text-muted);font-weight:600;">(0 = kapalı)</span></div>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:#fff;font-weight:700;margin-top:12px;"><input type="checkbox" id="s_warnSound" style="width:18px;height:18px;accent-color:var(--gold);"> Uyarı başlarken kısa bir bip sesi çal</label>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
         <button class="btn-add-row" style="margin:0" onclick="backupData()">⬇ Yedek Al (.json)</button>
         <button class="btn-add-row" style="margin:0" onclick="document.getElementById('restoreFile').click()">⬆ Yedek Yükle</button>
@@ -1272,6 +1278,13 @@ function buildScheduleActive() {
   });
 }
 
+let _warnKey = '';
+function warnBeep() {
+  try { const c = new (window.AudioContext || window.webkitAudioContext)();
+    [0, .3].forEach(d => { const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + d; o.type = 'square'; o.frequency.value = 880; o.connect(g); g.connect(c.destination);
+      g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .22); o.start(t); o.stop(t + .25); });
+  } catch(e) {}
+}
 function updateCenterSession() {
   const now = new Date();
   const hhmm = now.getHours()*60 + now.getMinutes();
@@ -1303,6 +1316,7 @@ function updateCenterSession() {
     label.textContent = next ? '— Sonraki Dilim —' : '— Program Dışı —';
     times.textContent  = next ? `${next.start} – ${next.end}` : '';
     bar.style.width    = '0%'; bar.className = 'ccb-progress-bar';
+    const _cb0 = document.getElementById('centerClockBar'); if (_cb0) _cb0.classList.remove('warn'); _warnKey = '';
     remain.textContent = next ? (() => { const [sh,sm]=next.start.split(':').map(Number); const diff=(sh*60+sm)-hhmm; return diff+'dk sonra başlıyor'; })() : '';
     return;
   }
@@ -1323,6 +1337,10 @@ function updateCenterSession() {
   bar.className = `ccb-progress-bar type-${typeKey}`;
   bar.style.width = pct.toFixed(1) + '%';
   remain.textContent = leftMin > 0 ? `${leftMin} dakika ${leftS} saniye kaldı` : leftS > 0 ? `${leftS} saniye kaldı` : 'Bitiyor…';
+  const wm = DATA.warnMin == null ? 5 : DATA.warnMin, cb = document.getElementById('centerClockBar'), isWarn = wm > 0 && leftSec > 0 && leftSec <= wm * 60;
+  if (cb) cb.classList.toggle('warn', isWarn);
+  if (isWarn) { remain.textContent = '⚠ Bitmesine ' + remain.textContent;
+    const k = found.start + '-' + found.end; if (_warnKey !== k) { _warnKey = k; if (DATA.warnSound) warnBeep(); } } else _warnKey = '';
 }
 
 const modal = document.getElementById('editModal');
@@ -1741,6 +1759,7 @@ function populateSetup(src) {
   document.getElementById('s_ticker').value = (d.ticker||[]).join('\n');
   document.getElementById('s_sleepFrom').value = d.sleepFrom || ''; document.getElementById('s_sleepTo').value = d.sleepTo || '';
   document.getElementById('s_voice').checked = !!d.voice; document.getElementById('s_chime').checked = !!d.chime; document.getElementById('s_special').checked = d.special !== false;
+  document.getElementById('s_warnMin').value = d.warnMin == null ? 5 : d.warnMin; document.getElementById('s_warnSound').checked = !!d.warnSound;
   
   if (d.teachers && d.teachers.length) { setupTeachers = d.teachers.map(t => typeof t === 'object' ? { ...t, name: t.name||'', floor: t.floor||'' } : { name: t, floor: '' }); }
   else { setupTeachers = []; }
@@ -1771,6 +1790,7 @@ async function startBoard() {
   DATA.staffColLabel    = document.getElementById('s_staffColLabel').value.trim();
   DATA.sleepFrom = document.getElementById('s_sleepFrom').value; DATA.sleepTo = document.getElementById('s_sleepTo').value;
   DATA.voice = document.getElementById('s_voice').checked; DATA.chime = document.getElementById('s_chime').checked; DATA.special = document.getElementById('s_special').checked;
+  DATA.warnMin = Math.max(0, Math.min(30, parseInt(document.getElementById('s_warnMin').value) || 0)); DATA.warnSound = document.getElementById('s_warnSound').checked;
 
   const city = document.getElementById('s_wCity').value.trim();
   if (weatherFetched) { DATA.weather = { ...weatherFetched }; }
@@ -2229,7 +2249,7 @@ function collectSetup(D) {
   const g = id => document.getElementById(id), v = id => g(id).value.trim();
   D.schoolName = v('s_schoolName'); D.schoolSub = v('s_schoolSub'); D.scheduleTitle = v('s_scheduleTitle'); D.slotLabel = v('s_slotLabel'); D.breakLabel = v('s_breakLabel');
   D.dutyTickerTitle = v('s_dutyTickerTitle'); D.staffColLabel = v('s_staffColLabel');
-  D.sleepFrom = g('s_sleepFrom').value; D.sleepTo = g('s_sleepTo').value; D.voice = g('s_voice').checked; D.chime = g('s_chime').checked; D.special = g('s_special').checked;
+  D.sleepFrom = g('s_sleepFrom').value; D.sleepTo = g('s_sleepTo').value; D.voice = g('s_voice').checked; D.chime = g('s_chime').checked; D.special = g('s_special').checked; D.warnMin = Math.max(0, Math.min(30, parseInt(g('s_warnMin').value) || 0)); D.warnSound = g('s_warnSound').checked;
   D.teachers = setupTeachers.filter(t => t.name.trim()).map(t => ({ ...t, name: t.name.trim(), floor: (t.floor || '').trim() }));
   D.slides = setupSlides.filter(x => x.type === 'countdown' ? x.target : x.type === 'text' ? ((x.title || '').trim() || (x.body || '').trim()) : (x.url || '').trim());
   syncScheduleFromDom(); if (setupSchedule.length) D.schedule = JSON.parse(JSON.stringify(setupSchedule));
