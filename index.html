@@ -27,7 +27,7 @@
   
   --gold: #F59E0B;
   --gold-light: #FDE68A;
-  --gold-glow: rgba(245, 158, 11, 0.35);
+  --gold-glow: rgba(var(--gold-rgb),0.35);
   
   --blue-primary: #3B82F6;
   --blue-dark: #1E3A8A;
@@ -40,7 +40,7 @@
   --text-muted: #64748B;
   
   --border-light: rgba(255, 255, 255, 0.05);
-  --border-gold: rgba(245, 158, 11, 0.2);
+  --border-gold: rgba(var(--gold-rgb),0.2);
 
   --font-main: 'Outfit', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -65,15 +65,15 @@ body::after {
 
 .editable { cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border-radius: var(--radius-sm); position: relative; }
 .editable:hover { box-shadow: inset 0 0 0 2px rgba(59, 130, 246, 0.6); background: rgba(59, 130, 246, 0.08); }
-.editable:hover::after { content: '✏ Düzenle'; position: absolute; top: -14px; right: -14px; font-size: 11px; font-weight: 800; background: var(--blue-primary); color: #fff; border-radius: 6px; padding: 4px 8px; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.5); letter-spacing: 0.5px;}
+.editable:hover::after { content: 'Düzenle'; position: absolute; top: -14px; right: -14px; font-size: 11px; font-weight: 800; background: var(--blue-primary); color: #fff; border-radius: 6px; padding: 4px 8px; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.5); letter-spacing: 0.5px;}
 
 /* ══════════════════════════════════════════════════
    HEADER
 ══════════════════════════════════════════════════ */
-.header { height: 80px; display: flex; align-items: stretch; flex-shrink: 0; background: linear-gradient(90deg, #06091A 0%, #0D1630 50%, #06091A 100%); border-bottom: 1px solid var(--border-gold); box-shadow: 0 1px 0 rgba(245,158,11,0.1), 0 10px 40px rgba(0,0,0,0.8); position: relative; z-index: 50; }
+.header { height: 80px; display: flex; align-items: stretch; flex-shrink: 0; background: linear-gradient(90deg, #06091A 0%, #0D1630 50%, #06091A 100%); border-bottom: 1px solid var(--border-gold); box-shadow: 0 1px 0 rgba(var(--gold-rgb),0.1), 0 10px 40px rgba(0,0,0,0.8); position: relative; z-index: 50; }
 .header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.5; }
 .h-school { flex: 1; display: flex; align-items: center; padding: 0 24px; gap: 16px; }
-.h-emblem { width: 52px; height: 52px; border-radius: 10px; background: rgba(245,158,11,0.05); border: 1px solid var(--border-gold); display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 0 20px var(--gold-glow), inset 0 1px 0 rgba(255,255,255,0.05); padding: 4px;}
+.h-emblem { width: 52px; height: 52px; border-radius: 10px; background: rgba(var(--gold-rgb),0.05); border: 1px solid var(--border-gold); display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 0 20px var(--gold-glow), inset 0 1px 0 rgba(255,255,255,0.05); padding: 4px;}
 .h-emblem img { width: 100%; height: 100%; object-fit: contain; }
 .h-text { display: flex; flex-direction: column; gap: 1px; padding: 4px 8px; }
 .h-name { font-size: 24px; font-weight: 800; color: #fff; letter-spacing: 1.5px; text-transform: uppercase; line-height: 1; }
@@ -95,10 +95,10 @@ body::after {
 .duty-list { flex: 1; overflow-y: auto; }
 .lesson-item { display: flex; align-items: stretch; border-bottom: 1px solid rgba(255,255,255,0.03); transition: all 0.25s ease; }
 .lesson-item.lesson { background: transparent; }
-.lesson-item.break { background: rgba(245,158,11,0.02); }
+.lesson-item.break { background: rgba(var(--gold-rgb),0.02); }
 .lesson-dot { width: 3px; flex-shrink: 0; transition: 0.3s;}
 .lesson-item.lesson .lesson-dot { background: rgba(59, 130, 246, 0.4); }
-.lesson-item.break .lesson-dot { background: rgba(245, 158, 11, 0.4); }
+.lesson-item.break .lesson-dot { background: rgba(var(--gold-rgb),0.4); }
 .lesson-time { width: 80px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 13px 8px; gap: 3px; border-right: 1px solid rgba(255,255,255,0.03); }
 .lt-start { font-size: 16px; font-weight: 800; color: #fff; line-height: 1; font-family: var(--font-mono); }
 .lt-end { font-size: 11px; color: var(--text-muted); font-weight: 600; line-height: 1; font-family: var(--font-mono); }
@@ -109,11 +109,11 @@ body::after {
 .lesson-num { font-size: 11px; color: var(--text-muted); font-weight: 600; }
 
 @keyframes activePulse {
-  0% { box-shadow: inset 3px 0 15px rgba(245, 158, 11, 0.08); }
-  50% { box-shadow: inset 3px 0 15px rgba(245, 158, 11, 0.22); }
-  100% { box-shadow: inset 3px 0 15px rgba(245, 158, 11, 0.08); }
+  0% { box-shadow: inset 3px 0 15px rgba(var(--gold-rgb),0.08); }
+  50% { box-shadow: inset 3px 0 15px rgba(var(--gold-rgb),0.22); }
+  100% { box-shadow: inset 3px 0 15px rgba(var(--gold-rgb),0.08); }
 }
-.lesson-item.active-row { background: linear-gradient(90deg, rgba(245, 158, 11, 0.12), rgba(245, 158, 11, 0.03)) !important; border-left: 3px solid var(--gold); z-index: 2; margin: 4px 0; border-radius: var(--radius-sm); animation: activePulse 2.5s infinite; }
+.lesson-item.active-row { background: linear-gradient(90deg, rgba(var(--gold-rgb),0.12), rgba(var(--gold-rgb),0.03)) !important; border-left: 3px solid var(--gold); z-index: 2; margin: 4px 0; border-radius: var(--radius-sm); animation: activePulse 2.5s infinite; }
 .lesson-item.active-row .lesson-dot { display: none; }
 .lesson-item.active-row .lesson-label { color: var(--gold) !important; }
 .lesson-item.active-row .lt-start { color: var(--gold); }
@@ -122,8 +122,8 @@ body::after {
 .center { flex: 1; display: flex; flex-direction: column; background: var(--bg-main); position: relative; overflow: hidden; }
 
 .center-clock-bar { height: 120px; display: flex; align-items: center; justify-content: center; gap: 36px; flex-shrink: 0; background: linear-gradient(180deg, rgba(6,9,26,0.9) 0%, transparent 100%); border-bottom: 1px solid var(--border-light); padding: 0 44px; position: relative; }
-.center-clock-bar::after { content: ''; position: absolute; bottom: 0; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, rgba(245,158,11,0.15), transparent); }
-.ccb-clock { font-size: 78px; font-weight: 800; color: var(--gold); letter-spacing: 3px; line-height: 1; text-shadow: 0 0 40px rgba(245,158,11,0.25); font-family: var(--font-mono); }
+.center-clock-bar::after { content: ''; position: absolute; bottom: 0; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--gold-rgb),0.15), transparent); }
+.ccb-clock { font-size: 78px; font-weight: 800; color: var(--gold); letter-spacing: 3px; line-height: 1; text-shadow: 0 0 40px rgba(var(--gold-rgb),0.25); font-family: var(--font-mono); }
 .ccb-divider { width: 1px; height: 60px; background: linear-gradient(180deg, transparent, rgba(255,255,255,0.1), transparent); }
 .ccb-session { display: flex; flex-direction: column; justify-content: center; gap: 5px; flex: 1; max-width: 560px; }
 .ccb-sess-label { font-size: 24px; font-weight: 800; color: #fff; letter-spacing: 0.5px; text-transform: uppercase; line-height: 1; }
@@ -170,7 +170,7 @@ body::after {
 .right-panel { width: 300px; flex-shrink: 0; background: var(--bg-panel); border-left: 1px solid var(--border-light); display: flex; flex-direction: column; z-index: 10; }
 
 .weather-box { padding: 22px 20px; background: linear-gradient(135deg, #0D1F4E 0%, #080F1E 100%); border-bottom: 1px solid var(--border-light); position: relative; overflow: hidden; }
-.weather-box::before { content: ''; position: absolute; top: -40px; right: -40px; width: 130px; height: 130px; background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%); border-radius: 50%; }
+.weather-box::before { content: ''; position: absolute; top: -40px; right: -40px; width: 130px; height: 130px; background: radial-gradient(circle, rgba(var(--gold-rgb),0.1) 0%, transparent 70%); border-radius: 50%; }
 .w-lbl { font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; opacity: 0.8; }
 .w-lbl::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border-gold), transparent); }
 .w-body { display: flex; align-items: center; gap: 14px; }
@@ -216,7 +216,7 @@ body::after {
 .duty-ticker-track { display: flex; align-items: center; white-space: nowrap; animation: tickScroll 35s linear infinite; }
 .dt-tick-item { font-size: 15px; font-weight: 600; color: var(--text-main); padding: 0 26px; display: flex; align-items: center; gap: 8px; }
 .dt-tick-icon { font-size: 14px; }
-.dt-tick-floor { font-size: 11px; color: var(--gold); background: rgba(245, 158, 11, 0.08); padding: 2px 7px; border-radius: 4px; border: 1px solid rgba(245, 158, 11, 0.2); margin-left: 6px;}
+.dt-tick-floor { font-size: 11px; color: var(--gold); background: rgba(var(--gold-rgb),0.08); padding: 2px 7px; border-radius: 4px; border: 1px solid rgba(var(--gold-rgb),0.2); margin-left: 6px;}
 
 .footer { height: 46px; display: flex; align-items: stretch; background: var(--bg-panel-light); border-top: 1px solid var(--border-light); position: relative; z-index: 50; flex-shrink: 0;}
 .tick-lbl { background: linear-gradient(90deg, var(--red-dark), var(--red-primary)); padding: 0 22px; display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #fff; border-right: 1px solid rgba(244,63,94,0.3); z-index: 2; }
@@ -247,7 +247,7 @@ body::after {
 .setup-wrap { width: 100%; max-width: 960px; background: var(--bg-panel); border-radius: var(--radius-lg); padding: 40px; border: 1px solid var(--border-light); box-shadow: 0 25px 60px rgba(0,0,0,0.8); position: relative; }
 
 .setup-logo { text-align: center; margin-bottom: 28px; }
-.sl-logo-wrap { width: 88px; height: 88px; border-radius: 50%; margin: 0 auto 12px; background: rgba(245,158,11,0.04); border: 1px solid var(--border-gold); display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 0 30px var(--gold-glow);}
+.sl-logo-wrap { width: 88px; height: 88px; border-radius: 50%; margin: 0 auto 12px; background: rgba(var(--gold-rgb),0.04); border: 1px solid var(--border-gold); display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 0 30px var(--gold-glow);}
 .sl-logo-img { width: 80%; height: 80%; object-fit: contain; }
 .sl-icon { font-size: 48px; }
 .setup-logo h1 { font-size: 26px; font-weight: 800; color: #fff; letter-spacing: 1.5px; }
@@ -274,8 +274,8 @@ body::after {
 
 .block-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 14px; }
 .block-btn { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-md); padding: 13px 8px; cursor: pointer; text-align: center; transition: 0.2s; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.block-btn:hover { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.04); }
-.block-btn.selected { background: rgba(245,158,11,0.08); border-color: var(--gold); }
+.block-btn:hover { border-color: rgba(var(--gold-rgb),0.5); background: rgba(var(--gold-rgb),0.04); }
+.block-btn.selected { background: rgba(var(--gold-rgb),0.08); border-color: var(--gold); }
 .block-btn .bb-icon { font-size: 22px; }
 .block-btn .bb-label { font-size: 13px; font-weight: 700; color: #fff; }
 .block-btn .bb-sub { font-size: 10px; color: var(--text-muted); }
@@ -301,8 +301,8 @@ body::after {
 .slide-manager-type { font-size: 11px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 1px;}
 .slide-btn-group { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;}
 .slide-upload-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
-.btn-upload-file { background: rgba(245,158,11,0.12); border: 1px dashed rgba(245,158,11,0.4); color: var(--gold); padding: 8px 16px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-main); white-space: nowrap;}
-.btn-upload-file:hover { background: rgba(245,158,11,0.22); border-color: var(--gold); }
+.btn-upload-file { background: rgba(var(--gold-rgb),0.12); border: 1px dashed rgba(var(--gold-rgb),0.4); color: var(--gold); padding: 8px 16px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-main); white-space: nowrap;}
+.btn-upload-file:hover { background: rgba(var(--gold-rgb),0.22); border-color: var(--gold); }
 .slide-preview-thumb { max-width: 120px; max-height: 70px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); object-fit: cover; display: none; }
 .slide-preview-vid { max-width: 160px; max-height: 70px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); display: none; }
 .slide-url-or { font-size: 11px; color: var(--text-muted); font-weight: 700; white-space: nowrap; }
@@ -339,8 +339,8 @@ body::after {
 /* ══════════════════════════════════════════════════
    TAM EKRAN BUTONU (Footer - masaüstü)
 ══════════════════════════════════════════════════ */
-.foot-btn.fs-btn { background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.35); color: var(--gold); }
-.foot-btn.fs-btn:hover { background: rgba(245,158,11,0.3); border-color: var(--gold); }
+.foot-btn.fs-btn { background: rgba(var(--gold-rgb),0.15); border: 1px solid rgba(var(--gold-rgb),0.35); color: var(--gold); }
+.foot-btn.fs-btn:hover { background: rgba(var(--gold-rgb),0.3); border-color: var(--gold); }
 
 /* ══════════════════════════════════════════════════
    YÜZEN TAM EKRAN BUTONU (Mobil)
@@ -349,10 +349,10 @@ body::after {
   display: none;
   position: fixed; bottom: 58px; right: 10px; z-index: 9000;
   width: 42px; height: 42px; border-radius: 50%;
-  background: rgba(245,158,11,0.9); color: #000;
+  background: rgba(var(--gold-rgb),0.9); color: #000;
   border: none; font-size: 18px; cursor: pointer;
   align-items: center; justify-content: center;
-  box-shadow: 0 4px 16px rgba(245,158,11,0.5);
+  box-shadow: 0 4px 16px rgba(var(--gold-rgb),0.5);
   transition: 0.2s;
 }
 #fsBtnFloat:hover { transform: scale(1.1); }
@@ -578,6 +578,76 @@ body.hide-cfg.cfg-peek #cfgHot{display:none}
 .yt-swap{position:absolute;top:12px;right:12px;z-index:30;display:none;background:rgba(15,23,42,.85);color:#fff;border:1px solid rgba(251,113,133,.6);border-radius:22px;padding:8px 16px;font-size:13px;font-weight:700;font-family:var(--font-main);cursor:pointer;backdrop-filter:blur(6px);transition:opacity .3s,background .2s}
 .yt-swap:hover{background:#E11D48}
 body.idle .yt-swap{opacity:0;pointer-events:none}
+.w-alert{margin-top:8px;font-size:12px;font-weight:800;color:#0F172A;background:#FBBF24;border-radius:8px;padding:5px 9px;line-height:1.3;max-width:100%}
+.w-alert.bad{background:#FB7185;color:#fff}
+.ic{display:inline-block;width:1em;height:1em;vertical-align:-.14em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.ic-f{stroke:none}
+.t-sep .ic{fill:currentColor;stroke:none;width:.55em;height:.55em;vertical-align:.02em}
+.w-icon .ic{stroke-width:1.5}
+
+/* ══ Tema katmanı: çizgi, yazı ve yüzeyler tüm temalara uyar ══ */
+:root{--gold-rgb:245,158,11;
+--ln-1:rgba(255,255,255,.05);--ln-2:rgba(255,255,255,.10);--ln-3:rgba(255,255,255,.20);
+--fill-1:rgba(255,255,255,.03);--fill-2:rgba(255,255,255,.08);--time-bg:rgba(0,0,0,.3);
+--tx-hi:#FFFFFF;--tx-mid:rgba(255,255,255,.65);--tx-lo:rgba(255,255,255,.48);
+--c-lesson:#93C5FD;--c-lesson-2:#60A5FA;--c-green:#34D399;--c-violet:#A78BFA;
+--inset:#030812;--slide-bg:#050914;--clockbar-bg:rgba(6,9,26,.9);
+--hdr-bg:linear-gradient(90deg,#06091A 0%,#0D1630 50%,#06091A 100%);
+--wx-bg:linear-gradient(135deg,#0D1F4E 0%,#080F1E 100%);
+--aphdr-bg:linear-gradient(90deg,#1E3A8A,#0F172A);
+--ph-bg:linear-gradient(135deg,#7F1334,#F43F5E 80%);--ph-tx:#FFFFFF;
+--tkl-bg:linear-gradient(90deg,#1E3A8A,#3B82F6);--tkn-bg:linear-gradient(90deg,#881337,#F43F5E);--on-fill:#FFFFFF}
+.header{background:var(--hdr-bg)}
+.h-name{color:var(--tx-hi)}
+.h-time{background:var(--time-bg)}
+.ph{background:var(--ph-bg);color:var(--ph-tx)}
+.lesson-item,.ap-item{border-bottom-color:var(--ln-1)}
+.lesson-time{border-right-color:var(--ln-2)}
+.lt-start{color:var(--tx-hi)}
+.lesson-item.lesson .lesson-label{color:var(--c-lesson)}
+.center-clock-bar{background:linear-gradient(180deg,var(--clockbar-bg) 0%,transparent 100%);border-bottom-color:var(--ln-2)}
+.ccb-divider{background:linear-gradient(180deg,transparent,var(--ln-3),transparent)}
+.ccb-sess-label{color:var(--tx-hi)}
+.ccb-sess-times{color:var(--tx-mid)}
+.ccb-sess-remain{color:var(--tx-lo)}
+.ccb-progress-wrap{background:var(--ln-2)}
+.slideshow{background:var(--slide-bg)}
+.ac{border-color:var(--ln-2)}
+.weather-box{background:var(--wx-bg);border-bottom-color:var(--ln-2)}
+.w-icon{color:var(--tx-hi)}
+.w-city{color:var(--tx-mid)}
+.w-temp{color:var(--tx-hi)}
+.ap-hdr{background:var(--aphdr-bg);color:var(--tx-hi)}
+.ap-item:hover{background:var(--fill-1)}
+.ap-item.ti .ap-type{color:var(--c-lesson-2)}.ap-item.ts .ap-type{color:var(--c-green)}.ap-item.te .ap-type{color:var(--c-violet)}
+.ap-item.ti{border-left-color:var(--c-lesson-2)}.ap-item.ts{border-left-color:var(--c-green)}.ap-item.te{border-left-color:var(--c-violet)}
+.duty-ticker{border-top-color:var(--ln-2)}
+.duty-ticker-lbl{background:var(--tkl-bg);color:var(--on-fill)}
+.duty-ticker-wrap{background:var(--fill-2)}
+.footer{border-top-color:var(--ln-2)}
+.tick-lbl{background:var(--tkn-bg);color:var(--on-fill)}
+.tick-wrap{background:var(--inset)}
+.t-item{color:var(--tx-hi)}
+.foot-brand{background:var(--inset);border-left-color:var(--ln-2)}
+.foot-brand span{color:var(--tx-mid)}
+.foot-btn{color:var(--tx-hi);background:var(--fill-2)}
+.foot-btn:hover{background:var(--ln-3)}
+.edit-box{border-color:var(--ln-2)}
+.edit-box h3{color:var(--tx-hi)}
+.edit-field input,.edit-field textarea,.edit-field select{background:var(--inset);border-color:var(--ln-2);color:var(--tx-hi)}
+.swatch.on{border-color:var(--tx-hi)}
+#cfgPanel{border-color:var(--ln-3)}
+#cfgPanel .foot-btn{background:var(--fill-2)}
+.pano-toast{background:var(--bg-panel-light);border-color:var(--ln-3);color:var(--tx-hi)}
+/* Hava durumu uyarısı: vurgu rengine bağlı, yumuşak */
+.w-alert{background:rgba(var(--gold-rgb),.16);border:1px solid rgba(var(--gold-rgb),.55);color:var(--tx-hi);font-weight:700;border-radius:8px;padding:5px 9px}
+.w-alert.bad{background:rgba(244,63,94,.18);border-color:rgba(244,63,94,.65);color:var(--tx-hi)}
+/* Küçük ekran: saat çubuğu içeriği kesilmesin */
+@media screen and (max-width:1024px) and (orientation:landscape){
+ .center-clock-bar{height:auto;min-height:64px;padding:6px 20px}
+ .ccb-session{gap:2px}.ccb-sess-label,.ccb-sess-times,.ccb-sess-remain{line-height:1.2}
+ .w-alert{font-size:10px;padding:3px 6px;margin-top:5px}
+}
 </style>
 </head>
 <body>
@@ -626,6 +696,26 @@ body.idle .yt-swap{opacity:0;pointer-events:none}
       <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:#fff;font-weight:700;margin-top:12px;"><input type="checkbox" id="s_special" style="width:18px;height:18px;accent-color:var(--gold);"> Resmî bayram ve anma günlerinde otomatik mesaj göster</label>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:#fff;font-weight:700;margin-top:12px;">⚠ Bitmeden uyar: son <input type="number" id="s_warnMin" min="0" max="30" style="width:70px;background:#030812;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:#fff;padding:6px 8px;font-size:14px;"> dakikada saat çubuğu kırmızı yanıp sönsün <span style="font-size:12px;color:var(--text-muted);font-weight:600;">(0 = kapalı)</span></div>
       <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:#fff;font-weight:700;margin-top:12px;"><input type="checkbox" id="s_warnSound" style="width:18px;height:18px;accent-color:var(--gold);"> Uyarı başlarken kısa bir bip sesi çal</label>
+      <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);">
+        <div style="font-size:14px;color:#fff;font-weight:800;margin-bottom:10px;">🔔 Zil ayarları <span style="font-weight:500;font-size:12px;color:var(--text-muted);">(yukarıdaki “zil sesi çal” kutusu açıkken çalışır)</span></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:#fff;font-weight:700;">Ses: <select id="s_bellSound" style="background:#030812;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:#fff;padding:6px 8px;font-size:14px;"><option value="chime">Nazik melodi</option><option value="ring">Okul zili</option><option value="beep">Kısa bip</option></select>
+          Seviye: <input type="range" id="s_bellVol" min="10" max="100" step="5" style="width:130px;accent-color:var(--gold);">
+          <button type="button" onclick="bellTest()" style="background:var(--blue-primary);color:#fff;border:none;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer;">▶ Dene</button></div>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:#fff;font-weight:700;margin-top:12px;"><input type="checkbox" id="s_bellEnd" style="width:18px;height:18px;accent-color:var(--gold);"> Dilim bitişinde de çal (ardışık dilimlerde tek zil)</label>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:#fff;font-weight:700;margin-top:12px;"><input type="checkbox" id="s_bellWeek" style="width:18px;height:18px;accent-color:var(--gold);"> Hafta sonu çalma</label>
+      </div>
+      <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);">
+        <div style="font-size:14px;color:#fff;font-weight:800;margin-bottom:10px;">🌦 Hava durumu uyarısı</div>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:#fff;font-weight:700;"><input type="checkbox" id="s_wAlert" style="width:18px;height:18px;accent-color:var(--gold);"> Yağmur, kar, fırtına, soğuk/sıcak için uyarı göster</label>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:#fff;font-weight:700;margin-top:12px;">Soğuk uyarısı: <input type="number" id="s_wCold" min="-30" max="20" style="width:70px;background:#030812;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:#fff;padding:6px 8px;font-size:14px;"> °C ve altı · Sıcak uyarısı: <input type="number" id="s_wHot" min="20" max="50" style="width:70px;background:#030812;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:#fff;padding:6px 8px;font-size:14px;"> °C ve üstü</div>
+      </div>
+      <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);">
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:#fff;font-weight:700;"><input type="checkbox" id="s_speak" style="width:18px;height:18px;accent-color:var(--gold);"> 🗣 Duyuruları sesli oku</label>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:#fff;font-weight:700;margin-top:12px;">Okuma saatleri: <input type="text" id="s_speakTimes" placeholder="09:00, 12:30, 15:00" style="width:220px;background:#030812;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:#fff;padding:6px 8px;font-size:14px;"></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:#fff;font-weight:700;margin-top:12px;">Ayrıca her <input type="number" id="s_speakEvery" min="0" max="240" style="width:70px;background:#030812;border:1px solid rgba(255,255,255,.12);border-radius:6px;color:#fff;padding:6px 8px;font-size:14px;"> dakikada bir oku <span style="font-size:12px;color:var(--text-muted);font-weight:600;">(0 = kapalı)</span></div>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:#fff;font-weight:700;margin-top:12px;"><input type="checkbox" id="s_speakWeek" style="width:18px;height:18px;accent-color:var(--gold);"> Sadece hafta içi oku</label>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:8px;">Tarayıcı kuralı gereği sayfaya en az bir kez dokunulmuş olmalıdır. Türkçe ses cihazdaki seslerden seçilir.</div>
+      </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
         <button class="btn-add-row" style="margin:0" onclick="backupData()">⬇ Yedek Al (.json)</button>
         <button class="btn-add-row" style="margin:0" onclick="document.getElementById('restoreFile').click()">⬆ Yedek Yükle</button>
@@ -888,6 +978,7 @@ body.idle .yt-swap{opacity:0;pointer-events:none}
           <div class="w-city" id="wCity"></div>
           <div class="w-temp" id="wTemp">--</div>
           <div class="w-desc" id="wDesc">Bekleniyor...</div>
+          <div class="w-alert" id="wAlert" style="display:none"></div>
         </div>
       </div>
     </div>
@@ -916,6 +1007,7 @@ body.idle .yt-swap{opacity:0;pointer-events:none}
       <button class="foot-btn btn-status" onclick="openStatusModal()">👥 Kim Nerede?</button>
       <button class="foot-btn" data-keep="1" onclick="cycleTheme()">🎨 Tema</button>
       <button class="foot-btn" onclick="openSectionsModal()">👁 Bölümler</button>
+      <button class="foot-btn" id="speakBtn" onclick="speakNow()">🗣 Duyuruları Oku</button>
       <button class="foot-btn" data-keep="1" id="soundBtn" onclick="toggleSound()">🔊 Ses Açık</button>
       <button class="foot-btn btn-style" onclick="toggleStyleMode()">🖌 Kutu Stili</button>
       <button class="foot-btn btn-msg" style="background:rgba(244,63,94,.3);border:1px solid rgba(244,63,94,.5)" onclick="openAlertModal()">📣 Ekrana Mesaj</button>
@@ -932,6 +1024,44 @@ body.idle .yt-swap{opacity:0;pointer-events:none}
 </div><!-- /boardWrap -->
 
 <script>
+// ══ Simge sistemi: emoji yerine SVG ══
+const _IC = {"check": "<path d=\"M20 6 9 17l-5-5\"/>", "alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>", "play": "<polygon points=\"6 3 20 12 6 21 6 3\"/>", "pause": "<rect x=\"6\" y=\"4\" width=\"4\" height=\"16\"/><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\"/>", "stop": "<rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"1\"/>", "megaphone": "<path d=\"m3 11 18-5v12L3 14v-3z\"/><path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"/>", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>", "thermo": "<path d=\"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z\"/>", "cloud": "<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\"/>", "rain": "<path d=\"M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2\"/><path d=\"M16 14v6\"/><path d=\"M8 14v6\"/><path d=\"M12 16v6\"/>", "storm": "<path d=\"M6 16.3A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.97\"/><path d=\"m13 12-3 5h4l-3 5\"/>", "snowcloud": "<path d=\"M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2\"/><path d=\"M8 15h.01M8 19h.01M12 17h.01M12 21h.01M16 15h.01M16 19h.01\"/>", "fog": "<path d=\"M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2\"/><path d=\"M16 17H7\"/><path d=\"M17 21H9\"/>", "cloudsun": "<path d=\"M12 2v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"M20 12h2\"/><path d=\"m19.07 4.93-1.41 1.41\"/><path d=\"M15.95 12.65a4 4 0 0 0-5.93-4.13\"/><path d=\"M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z\"/>", "sunrain": "<path d=\"M12 2v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"M20 12h2\"/><path d=\"m19.07 4.93-1.41 1.41\"/><path d=\"M15.95 12.65a4 4 0 0 0-5.93-4.13\"/><path d=\"M3 20a5 5 0 1 1 8.9-4H13a3 3 0 0 1 2 5.24\"/><path d=\"M11 20v2\"/><path d=\"M7 19v2\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/>", "snow": "<path d=\"M2 12h20\"/><path d=\"M12 2v20\"/><path d=\"m20 16-4-4 4-4\"/><path d=\"m4 8 4 4-4 4\"/><path d=\"m16 4-4 4-4-4\"/><path d=\"m8 20 4-4 4 4\"/>", "wind": "<path d=\"M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2\"/><path d=\"M9.6 4.6A2 2 0 1 1 11 8H2\"/><path d=\"M12.6 19.4A2 2 0 1 0 14 16H2\"/>", "umbrella": "<path d=\"M22 12a10.06 10.06 0 0 0-20 0Z\"/><path d=\"M12 12v8a2 2 0 0 0 4 0\"/><path d=\"M12 2v1\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\"/>", "maximize": "<path d=\"M8 3H5a2 2 0 0 0-2 2v3\"/><path d=\"M21 8V5a2 2 0 0 0-2-2h-3\"/><path d=\"M3 16v3a2 2 0 0 0 2 2h3\"/><path d=\"M16 21h3a2 2 0 0 0 2-2v-3\"/>", "brush": "<path d=\"m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08\"/><path d=\"M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z\"/>", "coffee": "<path d=\"M17 8h1a4 4 0 1 1 0 8h-1\"/><path d=\"M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z\"/><path d=\"M6 2v2M10 2v2M14 2v2\"/>", "book": "<path d=\"M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z\"/><path d=\"M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z\"/>", "hourglass": "<path d=\"M5 22h14\"/><path d=\"M5 2h14\"/><path d=\"M17 22v-4.17a2 2 0 0 0-.59-1.41L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22\"/><path d=\"M7 2v4.17a2 2 0 0 0 .59 1.41L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2\"/>", "diamond": "<path d=\"M12 3 21 12 12 21 3 12z\"/>", "clipboard": "<rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/>", "folder": "<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/>", "palette": "<circle cx=\"13.5\" cy=\"6.5\" r=\".5\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\"/><path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.56-2.5 5.56-5.55C21.97 6.01 17.46 2 12 2z\"/>", "eye": "<path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "eyeoff": "<path d=\"M9.88 9.88a3 3 0 1 0 4.24 4.24\"/><path d=\"M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68\"/><path d=\"M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61\"/><path d=\"m2 2 20 20\"/>", "bell": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>", "vol": "<polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"/><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"/>", "volx": "<polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><path d=\"m23 9-6 6\"/><path d=\"m17 9 6 6\"/>", "timer": "<path d=\"M10 2h4\"/><path d=\"m12 14 3-3\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>", "cake": "<path d=\"M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8\"/><path d=\"M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1\"/><path d=\"M2 21h20\"/><path d=\"M7 8v3M12 8v3M17 8v3\"/><path d=\"M7 4h.01M12 4h.01M17 4h.01\"/>", "pencil": "<path d=\"M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z\"/><path d=\"m15 5 4 4\"/>", "right": "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>", "left": "<path d=\"M19 12H5\"/><path d=\"m12 19-7-7 7-7\"/>", "up": "<path d=\"M12 19V5\"/><path d=\"m5 12 7-7 7 7\"/>", "down": "<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>", "save": "<path d=\"M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z\"/><path d=\"M17 21v-8H7v8\"/><path d=\"M7 3v5h8\"/>", "mic": "<path d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><path d=\"M12 19v3\"/>", "building": "<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\"/><path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\"/><path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\"/><path d=\"M10 6h4M10 10h4M10 14h4M10 18h4\"/>", "hospital": "<path d=\"M3 21V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14\"/><path d=\"M3 21h18\"/><path d=\"M12 9v6\"/><path d=\"M9 12h6\"/>", "factory": "<path d=\"M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/><path d=\"M17 18h1M12 18h1M7 18h1\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "tv": "<rect x=\"2\" y=\"7\" width=\"20\" height=\"15\" rx=\"2\"/><path d=\"m17 2-5 5-5-5\"/>", "utensils": "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"/>", "siren": "<polygon points=\"7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2\"/><path d=\"M12 8v4\"/><path d=\"M12 16h.01\"/>", "repeat": "<path d=\"m17 2 4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"m7 22-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>", "layers": "<polygon points=\"12 2 2 7 12 12 22 7 12 2\"/><polyline points=\"2 17 12 22 22 17\"/><polyline points=\"2 12 12 17 22 12\"/>", "library": "<path d=\"m16 6 4 14\"/><path d=\"M12 6v14\"/><path d=\"M8 8v12\"/><path d=\"M4 4v16\"/>", "zap": "<polygon points=\"13 2 3 14 12 14 11 22 21 10 12 10 13 2\"/>", "sunrise": "<path d=\"M12 2v8\"/><path d=\"m4.93 10.93 1.41 1.41\"/><path d=\"M2 18h2\"/><path d=\"M20 18h2\"/><path d=\"m19.07 10.93-1.41 1.41\"/><path d=\"M22 22H2\"/><path d=\"m8 6 4-4 4 4\"/><path d=\"M16 18a4 4 0 0 0-8 0\"/>", "rocket": "<path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z\"/><path d=\"m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z\"/><path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0\"/><path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\"/>", "phone": "<rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2\"/><path d=\"M12 18h.01\"/>", "inbox": "<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/>", "filetext": "<path d=\"M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z\"/><path d=\"M14 2v6h6\"/><path d=\"M16 13H8M16 17H8M10 9H8\"/>", "image": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21\"/>", "calendar": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "checkcircle": "<path d=\"M22 11.08V12a10 10 0 1 1-5.93-9.14\"/><path d=\"m22 4-10 10.01-3-3\"/>", "logout": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/>", "ban": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m4.9 4.9 14.2 14.2\"/>", "shield": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/>", "sparkles": "<path d=\"m12 3-1.91 5.81a2 2 0 0 1-1.28 1.28L3 12l5.81 1.91a2 2 0 0 1 1.28 1.28L12 21l1.91-5.81a2 2 0 0 1 1.28-1.28L21 12l-5.81-1.91a2 2 0 0 1-1.28-1.28L12 3Z\"/><path d=\"M5 3v4M19 17v4M3 5h4M17 19h4\"/>", "feather": "<path d=\"M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z\"/><path d=\"M16 8 2 22\"/><path d=\"M17.5 15H9\"/>"};
+const _EMAP = {"✓": "check", "⚠": "alert", "✕": "x", "✗": "x", "▶": "play", "⏸": "pause", "⏹": "stop", "📢": "megaphone", "📣": "megaphone", "👤": "user", "👥": "users", "🤝": "users", "🌡": "thermo", "🥵": "thermo", "🌧": "rain", "⛈": "storm", "🌦": "sunrain", "🌤": "cloudsun", "⛅": "cloudsun", "☁": "cloud", "🌨": "snowcloud", "🌫": "fog", "❄": "snow", "🥶": "snow", "☀": "sun", "☔": "umbrella", "🏖": "umbrella", "💨": "wind", "⚙": "gear", "⛶": "maximize", "🖌": "brush", "🎨": "palette", "☕": "coffee", "📖": "book", "📚": "library", "⏳": "hourglass", "◆": "diamond", "📋": "clipboard", "📁": "folder", "👁": "eye", "🙈": "eyeoff", "🔔": "bell", "🕐": "clock", "🔊": "vol", "🔇": "volx", "⏱": "timer", "🎂": "cake", "✏": "pencil", "→": "right", "←": "left", "↑": "up", "↓": "down", "⬆": "up", "⬇": "down", "💾": "save", "🗣": "mic", "🏢": "building", "🏫": "building", "🏨": "building", "🏥": "hospital", "🏭": "factory", "🔍": "search", "📺": "tv", "🍽": "utensils", "🚨": "siren", "🔁": "repeat", "📷": "camera", "🧩": "layers", "🧱": "layers", "⚡": "zap", "🌅": "sunrise", "🚀": "rocket", "📱": "phone", "📭": "inbox", "📝": "filetext", "🖼": "image", "📅": "calendar", "🗓": "calendar", "✅": "checkcircle", "🚪": "logout", "⛔": "ban", "🛡": "shield", "🎆": "sparkles", "🎉": "sparkles", "🕊": "feather", "🇹🇷": "flag"};
+const _FLAG = "<svg class=\"ic ic-f\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"1\" y=\"5\" width=\"22\" height=\"14\" rx=\"2\" fill=\"#E30A17\"/><circle cx=\"9.4\" cy=\"12\" r=\"3.7\" fill=\"#fff\"/><circle cx=\"10.5\" cy=\"12\" r=\"3\" fill=\"#E30A17\"/><path fill=\"#fff\" d=\"m14.9 10.3.55 1.05 1.17.2-.83.85.2 1.17-1.09-.52-1.05.57.17-1.18-.86-.82 1.17-.2z\"/></svg>";
+const _emSrc = Object.keys(_EMAP).sort((a, b) => b.length - a.length).join('|') + '|[\\u{1F1E6}-\\u{1F1FF}]{2}';
+const _emRe = new RegExp('(?:' + _emSrc + ')[\\uFE0F\\u200D]?', 'gu'), _emTest = new RegExp('(?:' + _emSrc + ')', 'u');
+function stripEm(t) { return String(t == null ? '' : t).replace(_emRe, '').replace(/^\s+/, ''); }
+const _svgCache = {};
+function _svgNode(name) {
+  if (!_svgCache[name]) { const t = document.createElement('template');
+    t.innerHTML = name === 'flag' ? _FLAG : '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + (_IC[name] || '<circle cx="12" cy="12" r="3"/>') + '</svg>';
+    _svgCache[name] = t.content.firstChild; }
+  return _svgCache[name].cloneNode(true);
+}
+function _iconizeText(n) {
+  const p = n.parentNode, txt = n.nodeValue; if (!p || !txt || !_emTest.test(txt)) return;
+  if (p.nodeName === 'OPTION') { n.nodeValue = stripEm(txt); return; }
+  const f = document.createDocumentFragment(); let last = 0, m; _emRe.lastIndex = 0;
+  while ((m = _emRe.exec(txt))) { if (m.index > last) f.append(txt.slice(last, m.index));
+    const k = m[0].replace(/[\uFE0F\u200D]/g, ''); f.append(_svgNode(_EMAP[k] || 'diamond')); last = m.index + m[0].length; }
+  if (last < txt.length) f.append(txt.slice(last)); p.replaceChild(f, n);
+}
+function iconize(root) {
+  if (!root) return;
+  if (root.nodeType === 3) { _iconizeText(root); return; }
+  if (root.nodeType !== 1 || /^(SCRIPT|STYLE|TEXTAREA|TITLE|svg)$/i.test(root.nodeName)) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => /^(SCRIPT|STYLE|TEXTAREA|TITLE)$/i.test(n.parentNode.nodeName) ? 2 : 1 }), list = [];
+  while (w.nextNode()) list.push(w.currentNode); list.forEach(_iconizeText);
+  if (root.querySelectorAll) root.querySelectorAll('[title],[placeholder]').forEach(e => ['title', 'placeholder'].forEach(a => { const v = e.getAttribute(a); if (v && _emTest.test(v)) e.setAttribute(a, stripEm(v)); }));
+}
+iconize(document.body);
+new MutationObserver(recs => { recs.forEach(r => {
+  if (r.type === 'childList') r.addedNodes.forEach(iconize);
+  else if (r.type === 'characterData') _iconizeText(r.target);
+  else if (r.type === 'attributes') { const v = r.target.getAttribute(r.attributeName); if (v && _emTest.test(v)) r.target.setAttribute(r.attributeName, stripEm(v)); }
+}); }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title', 'placeholder'] });
+
+
 /* ==================================================================
    JavaScript - Veri Yönetimi & Uygulama Mantığı
 ================================================================== */
@@ -1138,11 +1268,11 @@ function buildTeachersTicker() {
   const teachers = DATA.teachers || [];
   
   if (teachers.length === 0) {
-    marquee(track, '<span class="dt-tick-item" style="color:var(--text-muted); font-style:italic;">Henüz görevli personel girişi yapılmadı.</span><span class="t-sep" style="margin:0 15px;">◆</span>', 70);
+    marquee(track, '<span class="dt-tick-item" style="color:var(--text-muted); font-style:italic;">Henüz görevli personel girişi yapılmadı.</span><span class="t-sep" style="margin:0 15px;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 12 12 21 3 12z"/></svg></span>', 70);
     return;
   }
   
-  const sep = '<span class="t-sep" style="margin:0 15px;">◆</span>';
+  const sep = '<span class="t-sep" style="margin:0 15px;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 12 12 21 3 12z"/></svg></span>';
   const html = teachers.map(t => {
     const name = typeof t === 'object' ? t.name : t;
     const floor = typeof t === 'object' && t.floor ? `<span class="dt-tick-floor">${t.floor}</span>` : '';
@@ -1157,11 +1287,11 @@ function buildTicker() {
   const items = DATA.ticker || [];
   
   if (items.length === 0) {
-     marquee(track, '<span class="t-item" style="color:var(--text-muted); font-style:italic;">Şu an aktif bir kayan yazı bulunmuyor.</span><span class="t-sep">◆</span>', 80);
+     marquee(track, '<span class="t-item" style="color:var(--text-muted); font-style:italic;">Şu an aktif bir kayan yazı bulunmuyor.</span><span class="t-sep"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 12 12 21 3 12z"/></svg></span>', 80);
      return;
   }
   
-  const sep = '<span class="t-sep">◆</span>';
+  const sep = '<span class="t-sep"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 12 12 21 3 12z"/></svg></span>';
   marquee(track, items.map(t=>`<span class="t-item">${t}</span>`).join(sep) + sep, 80);
 }
 // Kesintisiz kayan yazı: içerik ekranı dolduracak kadar çoğaltılır, iki eş yarım yan yana akar (boşluk kalmaz)
@@ -1291,6 +1421,36 @@ function buildScheduleActive() {
 }
 
 let _warnKey = '';
+
+// ── Duyuruları sesli oku (zamanlı) ──
+function speakText() {
+  const list = DATA.announcements || [];
+  if (!list.length) return '';
+  const parts = list.map(a => { const L = annLines(a.text).map(l => l.replace(_ANN_MK, ''));
+    return L.length > 1 && annIsHeading(annLines(a.text)) ? L[0] + ': ' + L.slice(1).join(', ') : L.join(', '); });
+  return 'Duyurular. ' + parts.join('. ').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F]/gu, '');
+}
+function speakNow() {
+  if (!('speechSynthesis' in window)) { showToast('⚠ Bu cihaz sesli okumayı desteklemiyor', 'err'); return; }
+  const ss = window.speechSynthesis;
+  if (ss.speaking) { ss.cancel(); showToast('⏹ Okuma durduruldu', 'ok'); return; }
+  const txt = speakText(); if (!txt) { showToast('Okunacak duyuru yok', 'ok'); return; }
+  const u = new SpeechSynthesisUtterance(txt); u.lang = 'tr-TR'; u.rate = 0.95;
+  const v = ss.getVoices().find(x => /^tr/i.test(x.lang)); if (v) u.voice = v;
+  ss.speak(u);
+}
+let _spLast = Date.now(), _spFired = '';
+setInterval(() => {
+  if (!DATA.speak || !_userActed) return;
+  const n = new Date(), day = n.getDay();
+  if (DATA.speakWeek && (day === 0 || day === 6)) return;
+  const hm = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0'), key = n.toDateString() + hm;
+  const times = (DATA.speakTimes || '').split(/[,\s;]+/).filter(Boolean).map(t => { const [h, m] = t.split(':'); return String(h).padStart(2, '0') + ':' + String(m || 0).padStart(2, '0'); });
+  const byTime = times.includes(hm) && _spFired !== key;
+  const byEvery = DATA.speakEvery > 0 && Date.now() - _spLast >= DATA.speakEvery * 60000;
+  if (byTime || byEvery) { _spFired = byTime ? key : _spFired; _spLast = Date.now(); if (!(window.speechSynthesis && speechSynthesis.speaking)) speakNow(); }
+}, 5000);
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
 function warnBeep() {
   try { const c = new (window.AudioContext || window.webkitAudioContext)();
     [0, .3].forEach(d => { const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + d; o.type = 'square'; o.frequency.value = 880; o.connect(g); g.connect(c.destination);
@@ -1428,12 +1588,12 @@ function attachEditable() {
       if (i >= DATA.announcements.length) return;
       const a = DATA.announcements[i];
       openModal('Duyuru Düzenle', [
-        { key:'typeLabel', label:'Kategori Etiketi', value: a.typeLabel },
+        { key:'typeLabel', label:'Kategori Etiketi', value: stripEm(a.typeLabel) },
         { key:'type', label:'Renk Türü', type:'select', value: a.type, options:[{v:'ti',l:'Mavi — Bilgi'},{v:'tw',l:'Altın — Önemli'},{v:'ts',l:'Yeşil — Başarı'},{v:'te',l:'Mor — Etkinlik'}] },
         { key:'text', label:'Duyuru Metni (her satır bir madde)', type:'textarea', value: a.text },
         { key:'date', label:'Tarih', value: a.date },
       ], () => {
-        DATA.announcements[i] = { type: getFieldVal('type'), typeLabel: getFieldVal('typeLabel') || a.typeLabel, text: getFieldVal('text') || a.text, date: getFieldVal('date') || a.date };
+        DATA.announcements[i] = { type: getFieldVal('type'), typeLabel: (getFieldVal('typeLabel') && getFieldVal('typeLabel') !== stripEm(a.typeLabel)) ? getFieldVal('typeLabel') : a.typeLabel, text: getFieldVal('text') || a.text, date: getFieldVal('date') || a.date };
         saveData(DATA); render(); closeModal();
       });
     };
@@ -1442,7 +1602,7 @@ function attachEditable() {
   document.getElementById('apAddBtn').onclick = (e) => {
     e.stopPropagation();
     openModal('Yeni Duyuru Ekle', [
-      { key:'typeLabel', label:'Kategori Etiketi', value: '📢 Duyuru' },
+      { key:'typeLabel', label:'Kategori Etiketi', value: 'Duyuru' },
       { key:'type', label:'Renk Türü', type:'select', value: 'ti', options:[{v:'ti',l:'Mavi — Bilgi'},{v:'tw',l:'Altın — Önemli'},{v:'ts',l:'Yeşil — Başarı'},{v:'te',l:'Mor — Etkinlik'}] },
       { key:'text', label:'Duyuru Metni (her satır bir madde)', type:'textarea', value: '' },
       { key:'date', label:'Tarih', value: new Date().toLocaleDateString('tr-TR') },
@@ -1450,7 +1610,7 @@ function attachEditable() {
       const text = getFieldVal('text');
       if (!text) return;
       if (!DATA.announcements) DATA.announcements = [];
-      DATA.announcements.unshift({ type: getFieldVal('type'), typeLabel: getFieldVal('typeLabel') || '📢 Duyuru', text, date: getFieldVal('date') });
+      DATA.announcements.unshift({ type: getFieldVal('type'), typeLabel: (getFieldVal('typeLabel') && getFieldVal('typeLabel') !== 'Duyuru') ? getFieldVal('typeLabel') : '📢 Duyuru', text, date: getFieldVal('date') });
       saveData(DATA); render(); closeModal();
     });
   };
@@ -1507,16 +1667,34 @@ async function fetchWeatherPreview() {
 }
 function setWeatherMsg(msg, color) { const el = document.getElementById('weatherMsg'); el.textContent = msg; el.style.color = color; }
 
+function weatherAlerts() {
+  const w = (DATA.weather || {}).wx; if (!w || DATA.wAlert === false) return [];
+  const cold = DATA.wCold == null ? 3 : DATA.wCold, hot = DATA.wHot == null ? 33 : DATA.wHot, out = [], c = w.code;
+  if (c >= 95) out.push(['⛈ Gök gürültülü fırtına: dışarı çıkmayın', 1]);
+  if ((c >= 71 && c <= 77) || c === 85 || c === 86) out.push(['❄ Kar yağışı: kalın giyinin, kaymaya dikkat', 1]);
+  else if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || w.pop >= 60) out.push(['☔ Yağmur bekleniyor: şemsiye almayı unutmayın', 0]);
+  if (w.wind >= 50) out.push(['💨 Kuvvetli rüzgâr: dikkatli olun', 1]);
+  if (w.temp <= cold) out.push(['🥶 Hava çok soğuk: kalın giyinin', 0]);
+  if (w.temp >= hot) out.push(['🥵 Hava çok sıcak: su için, gölgede kalın', 1]);
+  if (c === 45 || c === 48) out.push(['🌫 Sis var: yolda dikkatli olun', 0]);
+  return out.slice(0, 2);
+}
+function renderWAlert() {
+  const el = document.getElementById('wAlert'); if (!el) return;
+  const a = weatherAlerts(); el.style.display = a.length ? 'block' : 'none';
+  el.textContent = a.map(x => x[0]).join(' · '); el.classList.toggle('bad', a.some(x => x[1] === 1));
+}
 async function liveWeatherUpdate() {
   if (!DATA.weather._lat || !DATA.weather._lon) return;
   try {
-    const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${DATA.weather._lat}&longitude=${DATA.weather._lon}&current=temperature_2m,weathercode&timezone=auto`);
+    const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${DATA.weather._lat}&longitude=${DATA.weather._lon}&current=temperature_2m,weathercode,wind_speed_10m&daily=precipitation_probability_max&forecast_days=1&timezone=auto`);
     const wData = await wRes.json();
     const temp = Math.round(wData.current.temperature_2m);
     const code = wData.current.weathercode;
     const [desc, icon] = WMO_MAP[code] || ['Bilinmiyor','🌡'];
     DATA.weather.temp = String(temp); DATA.weather.icon = icon; DATA.weather.desc = desc;
-    saveData(DATA);
+    DATA.weather.wx = { code, temp, wind: Math.round(wData.current.wind_speed_10m || 0), pop: ((wData.daily || {}).precipitation_probability_max || [0])[0] || 0 };
+    saveData(DATA); renderWAlert();
     document.getElementById('wTemp').textContent = temp + '°C';
     document.getElementById('wIcon').textContent = icon;
     document.getElementById('wDesc').textContent = desc;
@@ -1597,7 +1775,7 @@ function renderSchedule() {
     <thead><tr style="text-align:left;color:#94A3B8;border-bottom:1px solid rgba(255,255,255,0.1);"><th>Tür</th><th>Ad</th><th>Başlangıç</th><th>Bitiş</th></tr></thead>
     <tbody>${setupSchedule.map((r,idx)=>`
       <tr>
-        <td style="padding:5px;"><input value="${r.type==='lesson'?'📖 Ana':'☕ Ara'}" readonly style="width:100px;background:transparent;color:${r.type==='lesson'?'#60A5FA':'var(--gold)'};border:none;font-size:14px;outline:none;font-weight:bold;"></td>
+        <td style="padding:5px;"><input value="${r.type==='lesson'?'Ana':'Ara'}" readonly style="width:100px;background:transparent;color:${r.type==='lesson'?'#60A5FA':'var(--gold)'};border:none;font-size:14px;outline:none;font-weight:bold;"></td>
         <td style="padding:5px;"><input value="${r.num}" oninput="setupSchedule[${idx}].num=this.value" onchange="setupSchedule[${idx}].num=this.value" style="width:100%;background:rgba(255,255,255,0.05);border:none;color:#fff;padding:8px;border-radius:6px;font-size:14px;"></td>
         <td style="padding:5px;"><input type="time" value="${r.start}" oninput="setupSchedule[${idx}].start=this.value" onchange="setupSchedule[${idx}].start=this.value" style="width:100px;background:rgba(255,255,255,0.05);border:none;color:#fff;padding:8px;border-radius:6px;font-size:14px;"></td>
         <td style="padding:5px;"><input type="time" value="${r.end}" oninput="setupSchedule[${idx}].end=this.value" onchange="setupSchedule[${idx}].end=this.value" style="width:100px;background:rgba(255,255,255,0.05);border:none;color:#fff;padding:8px;border-radius:6px;font-size:14px;"></td>
@@ -1772,6 +1950,9 @@ function populateSetup(src) {
   document.getElementById('s_sleepFrom').value = d.sleepFrom || ''; document.getElementById('s_sleepTo').value = d.sleepTo || '';
   document.getElementById('s_voice').checked = !!d.voice; document.getElementById('s_chime').checked = !!d.chime; document.getElementById('s_special').checked = d.special !== false;
   document.getElementById('s_warnMin').value = d.warnMin == null ? 5 : d.warnMin; document.getElementById('s_warnSound').checked = !!d.warnSound;
+  document.getElementById('s_speak').checked = !!d.speak; document.getElementById('s_speakTimes').value = d.speakTimes || ''; document.getElementById('s_speakEvery').value = d.speakEvery || 0; document.getElementById('s_speakWeek').checked = !!d.speakWeek;
+  document.getElementById('s_bellSound').value = d.bellSound || 'chime'; document.getElementById('s_bellVol').value = d.bellVol || 60; document.getElementById('s_bellEnd').checked = !!d.bellEnd; document.getElementById('s_bellWeek').checked = !!d.bellWeek;
+  document.getElementById('s_wAlert').checked = d.wAlert !== false; document.getElementById('s_wCold').value = d.wCold == null ? 3 : d.wCold; document.getElementById('s_wHot').value = d.wHot == null ? 33 : d.wHot;
   
   if (d.teachers && d.teachers.length) { setupTeachers = d.teachers.map(t => typeof t === 'object' ? { ...t, name: t.name||'', floor: t.floor||'' } : { name: t, floor: '' }); }
   else { setupTeachers = []; }
@@ -1803,6 +1984,9 @@ async function startBoard() {
   DATA.sleepFrom = document.getElementById('s_sleepFrom').value; DATA.sleepTo = document.getElementById('s_sleepTo').value;
   DATA.voice = document.getElementById('s_voice').checked; DATA.chime = document.getElementById('s_chime').checked; DATA.special = document.getElementById('s_special').checked;
   DATA.warnMin = Math.max(0, Math.min(30, parseInt(document.getElementById('s_warnMin').value) || 0)); DATA.warnSound = document.getElementById('s_warnSound').checked;
+  DATA.speak = document.getElementById('s_speak').checked; DATA.speakTimes = document.getElementById('s_speakTimes').value.trim(); DATA.speakEvery = Math.max(0, Math.min(240, parseInt(document.getElementById('s_speakEvery').value) || 0)); DATA.speakWeek = document.getElementById('s_speakWeek').checked;
+  DATA.bellSound = document.getElementById('s_bellSound').value; DATA.bellVol = parseInt(document.getElementById('s_bellVol').value) || 60; DATA.bellEnd = document.getElementById('s_bellEnd').checked; DATA.bellWeek = document.getElementById('s_bellWeek').checked;
+  DATA.wAlert = document.getElementById('s_wAlert').checked; DATA.wCold = parseInt(document.getElementById('s_wCold').value); if (isNaN(DATA.wCold)) DATA.wCold = 3; DATA.wHot = parseInt(document.getElementById('s_wHot').value); if (isNaN(DATA.wHot)) DATA.wHot = 33;
 
   const city = document.getElementById('s_wCity').value.trim();
   if (weatherFetched) { DATA.weather = { ...weatherFetched }; }
@@ -2141,27 +2325,45 @@ function tickCountdowns() {
 const ACCENTS = ['#F59E0B','#3B82F6','#10B981','#8B5CF6','#F43F5E','#06B6D4'];
 function applyAccent(c) {
   if (!c) return; const n = parseInt(c.slice(1), 16), st = document.documentElement.style;
-  st.setProperty('--gold', c); st.setProperty('--gold-glow', `rgba(${n>>16},${n>>8&255},${n&255},.35)`); st.setProperty('--border-gold', `rgba(${n>>16},${n>>8&255},${n&255},.2)`);
+  st.setProperty('--gold', c); st.setProperty('--gold-rgb', `${n>>16},${n>>8&255},${n&255}`); st.setProperty('--gold-glow', `rgba(${n>>16},${n>>8&255},${n&255},.35)`); st.setProperty('--border-gold', `rgba(${n>>16},${n>>8&255},${n&255},.2)`);
 }
 function setAccent(c) { DATA.accent = c; applyAccent(c); saveData(DATA); drawSwatches(); }
 function drawSwatches() { document.getElementById('accentBtns').innerHTML = ACCENTS.map(c => `<div class="swatch${DATA.accent === c || (!DATA.accent && c === ACCENTS[0]) ? ' on' : ''}" style="background:${c}" onclick="setAccent('${c}')"></div>`).join(''); }
 const THEMES = {
   night:   { n:'Gece',      a:'#F59E0B', v:{} },
-  amoled:  { n:'Siyah',     a:'#F59E0B', v:{'--bg-main':'#000000','--bg-panel':'#050505','--bg-panel-light':'#0C0C0C'} },
-  ocean:   { n:'Okyanus',   a:'#06B6D4', v:{'--bg-main':'#02121A','--bg-panel':'#06202B','--bg-panel-light':'#0A2C3A'} },
-  forest:  { n:'Orman',     a:'#10B981', v:{'--bg-main':'#03120A','--bg-panel':'#07200F','--bg-panel-light':'#0B2C16'} },
-  wine:    { n:'Bordo',     a:'#F43F5E', v:{'--bg-main':'#12030A','--bg-panel':'#1E0610','--bg-panel-light':'#2A0A17'} },
-  violet:  { n:'Mor',       a:'#8B5CF6', v:{'--bg-main':'#0A0418','--bg-panel':'#120A28','--bg-panel-light':'#1A0F38'} },
-  contrast:{ n:'Yüksek Kontrast', a:'#FACC15', v:{'--bg-main':'#000000','--bg-panel':'#000000','--bg-panel-light':'#111111','--text-main':'#FFFFFF','--text-muted':'#CBD5E1','--border-light':'rgba(255,255,255,0.35)'} },
-  light:   { n:'Açık',      a:'#2563EB', v:{'--bg-main':'#EEF2F7','--bg-panel':'#FFFFFF','--bg-panel-light':'#F1F5F9','--text-main':'#0F172A','--text-muted':'#475569','--border-light':'rgba(15,23,42,0.12)','--gold-light':'#B45309'} },
+  amoled:  { n:'Siyah',     a:'#F59E0B', v:{'--bg-main':'#000000','--bg-panel':'#050505','--bg-panel-light':'#0C0C0C','--inset':'#000','--slide-bg':'#000','--clockbar-bg':'rgba(0,0,0,.9)',
+    '--hdr-bg':'linear-gradient(90deg,#000,#0E0E0E 50%,#000)','--wx-bg':'linear-gradient(135deg,#141414,#000)','--aphdr-bg':'linear-gradient(90deg,#1C1C1C,#000)',
+    '--ph-bg':'linear-gradient(135deg,#2A2A2A,#525252 80%)','--tkl-bg':'linear-gradient(90deg,#1C1C1C,#404040)','--tkn-bg':'linear-gradient(90deg,#262626,#525252)'} },
+  ocean:   { n:'Okyanus',   a:'#06B6D4', v:{'--bg-main':'#02121A','--bg-panel':'#06202B','--bg-panel-light':'#0A2C3A','--inset':'#02121A','--slide-bg':'#02121A','--clockbar-bg':'rgba(2,18,26,.9)',
+    '--hdr-bg':'linear-gradient(90deg,#02121A,#06303F 50%,#02121A)','--wx-bg':'linear-gradient(135deg,#0A3A4D,#06202B)','--aphdr-bg':'linear-gradient(90deg,#0E5A72,#06202B)',
+    '--ph-bg':'linear-gradient(135deg,#0E7490,#06B6D4 80%)','--tkl-bg':'linear-gradient(90deg,#0E5A72,#0891B2)','--tkn-bg':'linear-gradient(90deg,#164E63,#0891B2)'} },
+  forest:  { n:'Orman',     a:'#10B981', v:{'--bg-main':'#03120A','--bg-panel':'#07200F','--bg-panel-light':'#0B2C16','--inset':'#03120A','--slide-bg':'#03120A','--clockbar-bg':'rgba(3,18,10,.9)',
+    '--hdr-bg':'linear-gradient(90deg,#03120A,#0B3A1D 50%,#03120A)','--wx-bg':'linear-gradient(135deg,#0F4A26,#07200F)','--aphdr-bg':'linear-gradient(90deg,#14633A,#07200F)',
+    '--ph-bg':'linear-gradient(135deg,#047857,#10B981 80%)','--tkl-bg':'linear-gradient(90deg,#14633A,#059669)','--tkn-bg':'linear-gradient(90deg,#065F46,#10B981)'} },
+  wine:    { n:'Bordo',     a:'#F43F5E', v:{'--bg-main':'#12030A','--bg-panel':'#1E0610','--bg-panel-light':'#2A0A17','--inset':'#12030A','--slide-bg':'#12030A','--clockbar-bg':'rgba(18,3,10,.9)',
+    '--hdr-bg':'linear-gradient(90deg,#12030A,#3A0A1C 50%,#12030A)','--wx-bg':'linear-gradient(135deg,#5A0F28,#1E0610)','--aphdr-bg':'linear-gradient(90deg,#7F1334,#1E0610)',
+    '--ph-bg':'linear-gradient(135deg,#881337,#F43F5E 80%)','--tkl-bg':'linear-gradient(90deg,#9F1239,#E11D48)','--tkn-bg':'linear-gradient(90deg,#4C0519,#BE123C)'} },
+  violet:  { n:'Mor',       a:'#8B5CF6', v:{'--bg-main':'#0A0418','--bg-panel':'#120A28','--bg-panel-light':'#1A0F38','--inset':'#0A0418','--slide-bg':'#0A0418','--clockbar-bg':'rgba(10,4,24,.9)',
+    '--hdr-bg':'linear-gradient(90deg,#0A0418,#24104A 50%,#0A0418)','--wx-bg':'linear-gradient(135deg,#2E1A66,#120A28)','--aphdr-bg':'linear-gradient(90deg,#4C1D95,#120A28)',
+    '--ph-bg':'linear-gradient(135deg,#5B21B6,#8B5CF6 80%)','--tkl-bg':'linear-gradient(90deg,#4C1D95,#7C3AED)','--tkn-bg':'linear-gradient(90deg,#3B0764,#9333EA)'} },
+  contrast:{ n:'Yüksek Kontrast', a:'#FACC15', v:{'--bg-main':'#000000','--bg-panel':'#000000','--bg-panel-light':'#111111','--text-main':'#FFFFFF','--text-muted':'#CBD5E1','--border-light':'rgba(255,255,255,0.35)',
+    '--ln-1':'rgba(255,255,255,.35)','--ln-2':'rgba(255,255,255,.6)','--ln-3':'rgba(255,255,255,.85)','--fill-1':'rgba(255,255,255,.08)','--fill-2':'rgba(255,255,255,.16)',
+    '--tx-mid':'#E2E8F0','--tx-lo':'#CBD5E1','--c-lesson':'#7DD3FC','--c-lesson-2':'#7DD3FC','--inset':'#000','--slide-bg':'#000','--clockbar-bg':'#000','--time-bg':'#000',
+    '--hdr-bg':'#000','--wx-bg':'#000','--aphdr-bg':'#000','--ph-bg':'#FACC15','--ph-tx':'#000','--tkl-bg':'#FACC15','--tkn-bg':'#FFFFFF','--on-fill':'#000'} },
+  light:   { n:'Açık',      a:'#2563EB', v:{'--bg-main':'#EEF2F7','--bg-panel':'#FFFFFF','--bg-panel-light':'#F1F5F9','--text-main':'#0F172A','--text-muted':'#475569','--border-light':'rgba(15,23,42,0.12)','--gold-light':'#B45309',
+    '--ln-1':'rgba(15,23,42,.08)','--ln-2':'rgba(15,23,42,.14)','--ln-3':'rgba(15,23,42,.26)','--fill-1':'rgba(15,23,42,.03)','--fill-2':'rgba(15,23,42,.07)','--time-bg':'rgba(15,23,42,.04)',
+    '--tx-hi':'#0F172A','--tx-mid':'#334155','--tx-lo':'#64748B','--c-lesson':'#2563EB','--c-lesson-2':'#2563EB','--c-green':'#059669','--c-violet':'#7C3AED',
+    '--inset':'#F1F5F9','--slide-bg':'#E2E8F0','--clockbar-bg':'rgba(255,255,255,.95)',
+    '--hdr-bg':'linear-gradient(90deg,#FFFFFF,#EAF0FA 50%,#FFFFFF)','--wx-bg':'linear-gradient(135deg,#DBEAFE,#FFFFFF)','--aphdr-bg':'linear-gradient(90deg,#DBEAFE,#EFF6FF)',
+    '--ph-bg':'linear-gradient(135deg,#DBEAFE,#BFDBFE)','--ph-tx':'#1E3A8A'} },
   auto:    { n:'Otomatik (gündüz açık)', a:null, v:{} }
 };
 const _thKeys = new Set();
 function effTheme() { const k = DATA.theme || 'night'; if (k !== 'auto') return THEMES[k] ? k : 'night'; const h = new Date().getHours(); return h >= 7 && h < 18 ? 'light' : 'night'; }
 function applyTheme() {
-  const k = effTheme(), st = document.getElementById('boardWrap').style;
-  _thKeys.forEach(x => st.removeProperty(x)); _thKeys.clear();
-  Object.entries(THEMES[k].v).forEach(([a, b]) => { st.setProperty(a, b); _thKeys.add(a); });
+  const k = effTheme(), els = ['boardWrap', 'editModal'].map(id => document.getElementById(id)).filter(Boolean);
+  els.forEach(el => _thKeys.forEach(x => el.style.removeProperty(x))); _thKeys.clear();
+  els.forEach(el => Object.entries(THEMES[k].v).forEach(([a, b]) => { el.style.setProperty(a, b); _thKeys.add(a); }));
   document.body.dataset.theme = k;
 }
 function drawThemes() {
@@ -2230,6 +2432,7 @@ const BOX_SIZE_CSS = {
   footer:   v => `.footer{height:${v}px!important}`
 };
 function applyBoxes() {
+  try { renderWAlert(); } catch(e) {}
   const bx = DATA.boxes || {}; let css = '';
   Object.keys(BOXES).forEach(k => { const o = bx[k]; if (!o) return;
     if (o.color && /^#[0-9a-f]{6}$/i.test(o.color)) css += BOX_COLOR_CSS[k](o.color) + '\n';
@@ -2296,16 +2499,23 @@ let _idleT; const _wakeUi = () => { document.body.classList.remove('idle'); clea
 ['mousemove', 'pointerdown', 'touchstart', 'keydown'].forEach(ev => document.addEventListener(ev, _wakeUi, { passive: true })); _wakeUi();
 function bdayToday(t) { const n = new Date(); return !!(t && t.bday) && t.bday.slice(5) === String(n.getMonth()+1).padStart(2,'0') + '-' + String(n.getDate()).padStart(2,'0'); }
 let _bdShown = false, _chimeMin = '';
-function chime() {
-  try { const c = new (window.AudioContext || window.webkitAudioContext)();
-    [523, 659, 784].forEach((f, i) => { const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + i*.22; o.type = 'sine'; o.frequency.value = f; o.connect(g); g.connect(c.destination);
-      g.gain.setValueAtTime(.2, t); g.gain.exponentialRampToValueAtTime(.001, t + .5); o.start(t); o.stop(t + .5); });
+function chime(kind) {
+  try { const c = new (window.AudioContext || window.webkitAudioContext)(), vol = (DATA.bellVol || 60) / 100, snd = DATA.bellSound || 'chime';
+    const tone = (f, t, d, type, v) => { const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f; o.connect(g); g.connect(c.destination);
+      g.gain.setValueAtTime(v * vol, c.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + t + d); o.start(c.currentTime + t); o.stop(c.currentTime + t + d + .02); };
+    if (snd === 'ring') { for (let i = 0; i < 22; i++) { tone(i % 2 ? 1320 : 1760, i * .11, .1, 'square', .22); } }
+    else if (snd === 'beep') { [0, .35].forEach(t => tone(kind === 'end' ? 660 : 880, t, .25, 'square', .25)); }
+    else { (kind === 'end' ? [784, 659, 523] : [523, 659, 784]).forEach((f, i) => tone(f, i * .22, .55, 'sine', .35)); }
   } catch(e) {}
 }
+function bellTest() { chime('start'); }
 function chimeCheck() {
-  if (!DATA.chime) return; const n = new Date(), hm = String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0');
-  if (hm === _chimeMin || n.getSeconds() > 5) return;
-  if ((DATA.schedule || []).some(x => x.start === hm)) { _chimeMin = hm; chime(); }
+  if (!DATA.chime) return; const n = new Date(); if (n.getSeconds() > 5) return;
+  if (DATA.bellWeek && (n.getDay() === 0 || n.getDay() === 6)) return;
+  const hm = String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0'); if (hm === _chimeMin) return;
+  const sch = DATA.schedule || [];
+  if (sch.some(x => x.start === hm)) { _chimeMin = hm; chime('start'); }
+  else if (DATA.bellEnd && sch.some(x => x.end === hm)) { _chimeMin = hm; chime('end'); }
 }
 function birthdayCheck() {
   if (_bdShown) return; const bd = (DATA.teachers || []).filter(bdayToday).map(t => t.name); if (!bd.length) return; _bdShown = true;
@@ -2326,7 +2536,7 @@ function collectSetup(D) {
   const g = id => document.getElementById(id), v = id => g(id).value.trim();
   D.schoolName = v('s_schoolName'); D.schoolSub = v('s_schoolSub'); D.scheduleTitle = v('s_scheduleTitle'); D.slotLabel = v('s_slotLabel'); D.breakLabel = v('s_breakLabel');
   D.dutyTickerTitle = v('s_dutyTickerTitle'); D.staffColLabel = v('s_staffColLabel');
-  D.sleepFrom = g('s_sleepFrom').value; D.sleepTo = g('s_sleepTo').value; D.voice = g('s_voice').checked; D.chime = g('s_chime').checked; D.special = g('s_special').checked; D.warnMin = Math.max(0, Math.min(30, parseInt(g('s_warnMin').value) || 0)); D.warnSound = g('s_warnSound').checked;
+  D.sleepFrom = g('s_sleepFrom').value; D.sleepTo = g('s_sleepTo').value; D.voice = g('s_voice').checked; D.chime = g('s_chime').checked; D.special = g('s_special').checked; D.warnMin = Math.max(0, Math.min(30, parseInt(g('s_warnMin').value) || 0)); D.warnSound = g('s_warnSound').checked; D.speak = g('s_speak').checked; D.speakTimes = g('s_speakTimes').value.trim(); D.speakEvery = Math.max(0, Math.min(240, parseInt(g('s_speakEvery').value) || 0)); D.speakWeek = g('s_speakWeek').checked; D.bellSound = g('s_bellSound').value; D.bellVol = parseInt(g('s_bellVol').value) || 60; D.bellEnd = g('s_bellEnd').checked; D.bellWeek = g('s_bellWeek').checked; D.wAlert = g('s_wAlert').checked; D.wCold = isNaN(parseInt(g('s_wCold').value)) ? 3 : parseInt(g('s_wCold').value); D.wHot = isNaN(parseInt(g('s_wHot').value)) ? 33 : parseInt(g('s_wHot').value);
   D.teachers = setupTeachers.filter(t => t.name.trim()).map(t => ({ ...t, name: t.name.trim(), floor: (t.floor || '').trim() }));
   D.slides = setupSlides.filter(x => x.type === 'countdown' ? x.target : x.type === 'text' ? ((x.title || '').trim() || (x.body || '').trim()) : (x.url || '').trim());
   syncScheduleFromDom(); if (setupSchedule.length) D.schedule = JSON.parse(JSON.stringify(setupSchedule));
